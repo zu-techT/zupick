@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">zupick</string>
+    <string name="accessibility_service_description">zupick uses Accessibility Service to read incoming Porter and Rapido order details and automatically swipe (Porter) or tap (Rapido) when an order matches your filters.</string>
+</resources>
