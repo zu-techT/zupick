@@ -201,8 +201,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           // Accessibility Service Status Card
           Card(
             color: _serviceEnabled
-                ? cs.primaryContainer.withValues(alpha: 0.35)
-                : cs.errorContainer.withValues(alpha: 0.45),
+                ? cs.primaryContainer.withOpacity(0.35)
+                : cs.errorContainer.withOpacity(0.45),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
