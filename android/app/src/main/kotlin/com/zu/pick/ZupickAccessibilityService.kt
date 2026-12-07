@@ -15,8 +15,6 @@ import java.util.regex.Pattern
 class ZupickAccessibilityService : AccessibilityService() {
 
     companion object {
-        private const val PORTER_PKG = "com.porter.driver"
-        private const val RAPIDO_PKG = "com.rapido.rider"
         private const val COOLDOWN_MS = 3500L
     }
 
@@ -24,14 +22,16 @@ class ZupickAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
-        val pkg = event.packageName?.toString() ?: return
-        if (pkg != PORTER_PKG && pkg != RAPIDO_PKG) return
+        val pkg = event.packageName?.toString()?.lowercase(Locale.getDefault()) ?: return
+        val isPorter = pkg.contains("porter")
+        val isRapido = pkg.contains("rapido")
+        if (!isPorter && !isRapido) return
 
         val prefs = getSharedPreferences("zupick_prefs", Context.MODE_PRIVATE)
         if (!prefs.getBoolean("master_enabled", false)) return
 
-        if (pkg == PORTER_PKG && !prefs.getBoolean("porter_enabled", true)) return
-        if (pkg == RAPIDO_PKG && !prefs.getBoolean("rapido_enabled", true)) return
+        if (isPorter && !prefs.getBoolean("porter_enabled", true)) return
+        if (isRapido && !prefs.getBoolean("rapido_enabled", true)) return
 
         val now = System.currentTimeMillis()
         if (now - lastActionTime < COOLDOWN_MS) return
@@ -98,7 +98,7 @@ class ZupickAccessibilityService : AccessibilityService() {
 
         // Perform Accept Action
         lastActionTime = now
-        if (pkg == PORTER_PKG) {
+        if (isPorter) {
             val swiped = performPorterSwipe(root)
             appendLog(if (swiped) "ACCEPTED [Porter] via Swipe (₹${fare ?: "?"})" else "FAILED [Porter] Swipe")
         } else {
@@ -113,23 +113,30 @@ class ZupickAccessibilityService : AccessibilityService() {
      * Porter requires a left-to-right swipe gesture on the accept slider.
      */
     private fun performPorterSwipe(root: AccessibilityNodeInfo): Boolean {
-        val targetNode = findNodeByKeywords(root, listOf("swipe", "accept"))
+        val dm = resources.displayMetrics
+        var targetNode = findNodeByKeywords(root, listOf("accept", "swipe"))
         val rect = Rect()
         if (targetNode != null) {
             targetNode.getBoundsInScreen(rect)
+            // If we matched only the inner text (e.g. "Accept in 9s"), walk up to the full slider pill
+            var parent = targetNode.parent
+            var steps = 0
+            while (parent != null && rect.width() < dm.widthPixels * 0.55f && steps < 4) {
+                val pRect = Rect()
+                parent.getBoundsInScreen(pRect)
+                if (pRect.width() >= dm.widthPixels * 0.55f && pRect.height() < dm.heightPixels * 0.25f) {
+                    rect.set(pRect)
+                    break
+                }
+                parent = parent.parent
+                steps++
+            }
         } else {
-            // Fallback to bottom slider area of the screen
-            val dm = resources.displayMetrics
-            rect.set(
-                (dm.widthPixels * 0.12f).toInt(),
-                (dm.heightPixels * 0.85f).toInt(),
-                (dm.widthPixels * 0.88f).toInt(),
-                (dm.heightPixels * 0.92f).toInt()
-            )
+            return false
         }
 
-        val startX = (rect.left + rect.width() * 0.12f)
-        val endX = (rect.right - rect.width() * 0.08f)
+        val startX = maxOf(rect.left + 40f, dm.widthPixels * 0.10f)
+        val endX = minOf(rect.right - 20f, dm.widthPixels * 0.90f)
         val centerY = rect.exactCenterY()
 
         val path = Path().apply {
@@ -138,7 +145,7 @@ class ZupickAccessibilityService : AccessibilityService() {
         }
 
         val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 380))
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 350))
             .build()
 
         return dispatchGesture(gesture, null, null)
