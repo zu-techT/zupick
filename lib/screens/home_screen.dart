@@ -170,6 +170,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final includeCtrl = TextEditingController(text: p.include);
     final excludeCtrl = TextEditingController(text: p.exclude);
     var pickup = p.maxPickup;
+    var pickupFilter = p.pickupFilter;
     var autoReject = p.autoReject;
     final hasPass = AppState.instance.hasPass(platform.id);
 
@@ -182,9 +183,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
-          final bottom = MediaQuery.of(ctx).viewInsets.bottom;
+          final media = MediaQuery.of(ctx);
+          final bottom = media.viewInsets.bottom;
           return Padding(
-            padding: EdgeInsets.fromLTRB(22, 14, 22, bottom + 24),
+            padding: EdgeInsets.fromLTRB(
+              22,
+              14,
+              22,
+              bottom + media.padding.bottom + 24,
+            ),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,55 +264,83 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     style: TextStyle(color: Z.muted, fontSize: 10.5),
                   ),
                   const SizedBox(height: 18),
-                  const Text(
-                    'MAX PICKUP RANGE',
-                    style: TextStyle(
-                      fontSize: 10,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.w800,
-                      color: Z.muted,
-                    ),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'PICKUP RANGE FILTER',
+                              style: TextStyle(
+                                fontSize: 10,
+                                letterSpacing: 1.2,
+                                fontWeight: FontWeight.w800,
+                                color: Z.muted,
+                              ),
+                            ),
+                            SizedBox(height: 2),
+                            Text(
+                              'Off rakho to sirf fare rules check honge.',
+                              style: TextStyle(color: Z.muted, fontSize: 10),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: pickupFilter,
+                        onChanged: (v) => setSheet(() => pickupFilter = v),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 9),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final km in [1.0, 2.0, 3.0, 4.0, 5.0])
-                        GestureDetector(
-                          onTap: () => setSheet(() => pickup = km),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 160),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 18,
-                              vertical: 9,
-                            ),
-                            decoration: BoxDecoration(
-                              color: pickup == km
-                                  ? Z.green
-                                  : Colors.white.withOpacity(0.05),
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
-                                color: pickup == km
-                                    ? Colors.transparent
-                                    : Colors.white.withOpacity(0.12),
+                  Opacity(
+                    opacity: pickupFilter ? 1 : 0.4,
+                    child: IgnorePointer(
+                      ignoring: !pickupFilter,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final km in [1.0, 2.0, 3.0, 4.0, 5.0])
+                            GestureDetector(
+                              onTap: () => setSheet(() => pickup = km),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 160),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 9,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: pickup == km
+                                      ? Z.green
+                                      : Colors.white.withOpacity(0.05),
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: pickup == km
+                                        ? Colors.transparent
+                                        : Colors.white.withOpacity(0.12),
+                                  ),
+                                ),
+                                child: Text(
+                                  '${km.toStringAsFixed(0)} km',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: pickup == km ? Z.ink : Z.text,
+                                  ),
+                                ),
                               ),
                             ),
-                            child: Text(
-                              '${km.toStringAsFixed(0)} km',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: pickup == km ? Z.ink : Z.text,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Pickup beyond ${pickup.toStringAsFixed(0)} km is skipped.',
+                    pickupFilter
+                        ? 'Pickup beyond ${pickup.toStringAsFixed(0)} km is skipped.'
+                        : 'Pickup filter is off · only fare and area rules apply.',
                     style: const TextStyle(color: Z.muted, fontSize: 10.5),
                   ),
                   const SizedBox(height: 16),
@@ -319,7 +354,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     child: SwitchListTile(
                       value: autoReject,
                       onChanged: (v) => setSheet(() => autoReject = v),
-                      activeTrackColor: Z.green,
                       title: const Text(
                         'Auto Reject',
                         style: TextStyle(
@@ -359,6 +393,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       p.minFare = double.tryParse(minCtrl.text.trim()) ?? 0;
                       p.maxFare = double.tryParse(maxCtrl.text.trim()) ?? 0;
                       p.maxPickup = pickup;
+                      p.pickupFilter = pickupFilter;
                       p.autoReject = autoReject;
                       p.include = includeCtrl.text.trim();
                       p.exclude = excludeCtrl.text.trim();
@@ -877,6 +912,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         app.hasPass(platform.id),
                     minFare: settings!.forPlatform(platform.id).minFare,
                     maxPickup: settings!.forPlatform(platform.id).maxPickup,
+                    pickupFilter: settings!
+                        .forPlatform(platform.id)
+                        .pickupFilter,
                     onToggle: (value) async {
                       if (value && !app.hasPass(platform.id))
                         return _passPrompt();
@@ -926,6 +964,7 @@ class _PlatformCard extends StatelessWidget {
   final bool armed;
   final double minFare;
   final double maxPickup;
+  final bool pickupFilter;
   final ValueChanged<bool> onToggle;
   final VoidCallback onOpen;
 
@@ -936,6 +975,7 @@ class _PlatformCard extends StatelessWidget {
     required this.armed,
     required this.minFare,
     required this.maxPickup,
+    required this.pickupFilter,
     required this.onToggle,
     required this.onOpen,
   });
@@ -977,7 +1017,9 @@ class _PlatformCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   hasPass
-                      ? '₹${minFare.toStringAsFixed(0)}+ · ${maxPickup.toStringAsFixed(0)} km pickup'
+                      ? pickupFilter
+                            ? '₹${minFare.toStringAsFixed(0)}+ · ${maxPickup.toStringAsFixed(0)} km pickup'
+                            : '₹${minFare.toStringAsFixed(0)}+ · fare only'
                       : '${platform.tagline} · pass required',
                   style: const TextStyle(color: Z.muted, fontSize: 10.5),
                 ),
@@ -986,11 +1028,7 @@ class _PlatformCard extends StatelessWidget {
           ),
           Transform.scale(
             scale: 0.82,
-            child: Switch(
-              value: enabled && hasPass,
-              activeTrackColor: Z.cyan,
-              onChanged: onToggle,
-            ),
+            child: Switch(value: enabled && hasPass, onChanged: onToggle),
           ),
           GestureDetector(
             onTap: onOpen,

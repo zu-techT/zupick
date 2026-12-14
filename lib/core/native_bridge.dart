@@ -48,7 +48,7 @@ class NativeBridge {
         'enabled': master && p.enabled && hasPass(id),
         'min_fare': p.minFare,
         'max_fare': p.maxFare,
-        'max_pickup_km': p.maxPickup,
+        'max_pickup_km': p.pickupFilter ? p.maxPickup : 0.0,
         'auto_reject': p.autoReject,
         'include': p.include,
         'exclude': p.exclude,
@@ -56,10 +56,7 @@ class NativeBridge {
     }
     try {
       await _ch.invokeMethod('updateConfig', {
-        'config_json': jsonEncode({
-          'master': master,
-          'platforms': platforms,
-        }),
+        'config_json': jsonEncode({'master': master, 'platforms': platforms}),
       });
     } catch (_) {
       // Running on a platform without the native channel (web/tests).
@@ -78,7 +75,9 @@ class NativeBridge {
   /// Accepted-ride events captured by the service, waiting to be synced.
   static Future<List<Map<String, dynamic>>> pendingHistory() async {
     try {
-      final result = await _ch.invokeMethod<List<dynamic>>('getAcceptedHistory');
+      final result = await _ch.invokeMethod<List<dynamic>>(
+        'getAcceptedHistory',
+      );
       return (result ?? [])
           .whereType<Map>()
           .map((e) => e.cast<String, dynamic>())
