@@ -111,9 +111,12 @@ router.post(
       `insert into otps (phone, code, expires_at) values ($1,$2, now() + interval '10 minutes')`,
       [phone, code],
     );
-    // Plug an SMS provider here. Until then, mock mode returns the code.
+    // Plug an SMS provider here. Until then, mock mode logs the code for ops
+    // and only exposes it to API callers outside production.
     const mock = (process.env.MOCK_OTP || 'true') === 'true';
-    res.json({ sent: true, devCode: mock ? code : undefined });
+    if (mock) console.log(`[otp] ${phone} -> ${code}`);
+    const devCode = mock && process.env.NODE_ENV !== 'production' ? code : undefined;
+    res.json({ sent: true, devCode });
   }),
 );
 

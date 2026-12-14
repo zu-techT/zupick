@@ -58,7 +58,7 @@ Referral codes are optional and case-insensitive. A new user's own code is gener
 { "phone": "9876543210" }
 ```
 
-Creates a 6-digit OTP valid for 10 minutes. When `MOCK_OTP=true` the response includes `devCode` for local testing. Otherwise connect an SMS provider.
+Creates a 6-digit OTP valid for 10 minutes. With `MOCK_OTP=true` the code is written to the server log for ops. Outside production the response also includes `devCode` for local testing. In production, connect an SMS provider before launch.
 
 ### `POST /auth/reset`
 

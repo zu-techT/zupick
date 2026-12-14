@@ -58,7 +58,7 @@ Set these on the **zupick** service (not the database):
 | `SUPPORT_TELEGRAM` | optional | `https://t.me/zupick_official` |
 | `SUPPORT_EMAIL` | optional | `support@zupick.app` |
 | `APP_VERSION` | optional | `1.2.0` (must match the APK you publish) |
-| `MOCK_OTP` | yes | `true` during testing; connect an SMS provider before public launch and set `false` |
+| `MOCK_OTP` | yes | `true` logs OTPs to the server log (production hides them from the API). Connect an SMS provider before public launch and set `false`. |
 
 `PORT` is provided by Railway; do not set it.
 
