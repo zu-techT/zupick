@@ -213,10 +213,10 @@ const DEFAULT_SETTINGS = {
     whatsapp: process.env.SUPPORT_WHATSAPP || '',
   },
   app: {
-    version: process.env.APP_VERSION || '1.3.0',
+    version: process.env.APP_VERSION || '1.3.1',
     apkUrl:
       process.env.APK_URL ||
-      'https://github.com/zu-techT/zupick/releases/download/v1.3.0/app-release.apk',
+      'https://github.com/zu-techT/zupick/releases/download/v1.3.1/app-release.apk',
     forceUpdate: false,
     whatsNew: 'New premium UI, language support and faster auto-accept.',
   },

@@ -3,6 +3,11 @@ name: Build zupick APK
 on:
   push:
     branches: [ master, main ]
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 jobs:
