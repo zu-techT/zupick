@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/api.dart';
 import '../core/app_state.dart';
+import '../core/config.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../widgets/ui.dart';
@@ -48,7 +49,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
     final code = data?.referralCode ?? '';
     return 'Bhai, zupick try kar — Rapido, Uber aur Porter ke rides auto-accept ho jaate hain. '
         'Mera referral code $code use karo, tumhe bhi help milegi. Pass ₹20 se shuru. '
-        'https://zupick.up.railway.app';
+        '${AppConfig.webBase}';
   }
 
   Future<void> _share(String channel) async {
@@ -57,7 +58,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
         ? 'https://wa.me/?text=$text'
         : channel == 'sms'
         ? 'sms:?&body=$text'
-        : 'https://t.me/share/url?url=${Uri.encodeComponent('https://zupick.up.railway.app')}&text=$text';
+        : 'https://t.me/share/url?url=${Uri.encodeComponent(AppConfig.webBase)}&text=$text';
     final uri = Uri.tryParse(url);
     if (uri == null) return;
     try {
