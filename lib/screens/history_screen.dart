@@ -225,6 +225,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               style: TextStyle(
                                 fontSize: 9.5,
                                 letterSpacing: 1.6,
+                                fontFamily: 'monospace',
                                 color: Z.muted,
                                 fontWeight: FontWeight.w700,
                               ),

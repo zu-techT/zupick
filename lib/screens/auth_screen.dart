@@ -238,6 +238,28 @@ class _AuthScreenState extends State<AuthScreen> {
                 Row(
                   children: [
                     const ZLogo(size: 34),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Z.cyan.withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: Z.cyan.withOpacity(0.28)),
+                      ),
+                      child: const Text(
+                        'ORBIT',
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 6.5,
+                          letterSpacing: 1.6,
+                          color: Z.cyan,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
                     const Spacer(),
                     GestureDetector(
                       onTap: () => Navigator.of(context).push(
@@ -250,7 +272,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.05),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: Colors.white.withOpacity(0.1),
                           ),
@@ -307,7 +329,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.25),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.white.withOpacity(0.08)),
                   ),
                   child: Row(
