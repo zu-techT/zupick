@@ -345,26 +345,43 @@
 
   /* ================= CONCEPT E : ORBIT ================= */
   .screen.e{background:#060708;}
-  .screen.e::before{content:"";position:absolute;inset:0;z-index:0;opacity:.55;
+  .screen.e::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
     background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
     background-size:22px 22px;
-    -webkit-mask-image:radial-gradient(90% 70% at 50% 22%, #000 0%, transparent 78%);
-    mask-image:radial-gradient(90% 70% at 50% 22%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(95% 68% at 50% 24%, #000 0%, transparent 76%);
+    mask-image:radial-gradient(95% 68% at 50% 24%, #000 0%, transparent 76%);
   }
-  .app.e{padding:64px 20px 104px;min-height:806px;z-index:1}
+  .app.e{padding:64px 20px 100px;min-height:806px;z-index:1}
   .e .status{color:#f4f6fb}
   .e-top{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
   .e-brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:.01em;font-family:"Space Grotesk",sans-serif}
   .e-mark{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#262a38,#101219);border:1px solid rgba(255,255,255,.14);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;color:#eef1f8;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
   .e-mark i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#67e8f9;margin-left:1px;margin-top:-8px;box-shadow:0 0 8px #67e8f9}
+  .e-sys{font-family:"JetBrains Mono",monospace;font-size:7px;letter-spacing:.22em;color:#67e8f9;border:1px solid rgba(103,232,249,.3);padding:3px 5px;border-radius:4px;margin-left:2px}
   .e-ava{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#dfe4ef;background:#14161e;border:1px solid rgba(255,255,255,.14)}
-  .orbit-wrap{position:relative;height:318px;margin-top:16px;display:grid;place-items:center}
+
+  /* brand wordmark tiles */
+  .bt{display:grid;place-items:center;overflow:hidden;border-radius:9px;font-family:"Manrope",sans-serif;font-weight:800;line-height:1;letter-spacing:-.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 4px 10px -4px rgba(0,0,0,.8)}
+  .bt.rapido{background:#F9C935;color:#0b0b08}
+  .bt.rapido span{font-size:9.5px;letter-spacing:-.05em}
+  .bt.uber{background:#000;color:#fff;border:1px solid rgba(255,255,255,.16)}
+  .bt.uber span{font-size:11px;letter-spacing:-.03em;font-weight:700}
+  .bt.porter{background:#123E8C;color:#fff}
+  .bt.porter span{font-size:9.5px;letter-spacing:-.03em;font-weight:800}
+  .bt.porter sup{font-size:.6em;margin-left:1px;vertical-align:.55em;opacity:.95}
+
+  .orbit-wrap{position:relative;height:322px;margin-top:16px;display:grid;place-items:center}
   .orbit-glow{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(103,232,249,.11),rgba(167,139,250,.08) 45%,transparent 68%);filter:blur(4px)}
+  .hud{position:absolute;font-family:"JetBrains Mono",monospace;font-size:6.5px;letter-spacing:.14em;color:#5e677b;text-transform:uppercase;display:flex;align-items:center;gap:4px}
+  .hud i{width:3px;height:3px;border-radius:50%;background:#67e8f9;opacity:.7}
+  .hud.tl{top:4px;left:6px}
+  .hud.tr{top:4px;right:6px}
   .orbit{position:relative;width:270px;height:270px}
   .orbit-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
   .orbit-ring.r2{inset:25px;border-color:rgba(255,255,255,.05);border-style:dashed}
+  .orbit-seg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
   .orbit-arc{position:absolute;inset:-1px;border-radius:50%;
-    background:conic-gradient(from 180deg,transparent 0deg,rgba(103,232,249,.0) 40deg,rgba(103,232,249,.9) 90deg,rgba(167,139,250,.9) 140deg,transparent 190deg,transparent 360deg);
+    background:conic-gradient(from 180deg,transparent 0deg,rgba(103,232,249,.0) 40deg,rgba(103,232,249,.85) 90deg,rgba(167,139,250,.85) 140deg,transparent 190deg,transparent 360deg);
     -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));
     mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));
     animation:spin 9s linear infinite;
@@ -378,32 +395,56 @@
   .orbit-num small{font-size:20px;margin-top:6px;color:#8f97ab;font-weight:500}
   .orbit-cap{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.24em;color:#7f889d;margin-top:9px;text-transform:uppercase}
   .orbit-sub{font-size:10px;color:#9aa3b7;margin-top:4px}
-  .node{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#0d0f13;background:#14161e;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px -10px #000, inset 0 1px 0 rgba(255,255,255,.16)}
-  .node.n1{top:-1px;left:50%;transform:translateX(-50%)}
-  .node.n2{bottom:33px;right:6px}
-  .node.n3{bottom:33px;left:6px}
-  .node.on{box-shadow:0 0 0 3px rgba(6,7,8,1),0 0 0 4.5px rgba(103,232,249,.55), 0 0 30px rgba(103,232,249,.22)}
-  .node .badge{position:absolute;bottom:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#67e8f9;border:2.5px solid #060708}
-  .e-toggle{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:99px;background:#0f1117;border:1px solid rgba(255,255,255,.11);box-shadow:0 16px 30px -16px #000, inset 0 1px 0 rgba(255,255,255,.07)}
-  .e-sw{width:34px;height:19px;border-radius:99px;background:linear-gradient(135deg,#67e8f9,#818cf8);position:relative}
-  .e-sw::after{content:"";position:absolute;top:2.5px;right:2.5px;width:14px;height:14px;border-radius:50%;background:#0b0d12}
+  .node{position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0d0f15;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 26px -12px #000, inset 0 1px 0 rgba(255,255,255,.12);transition:transform .4s ease}
+  .node .bt{width:40px;height:40px;border-radius:11px}
+  .node.n1{top:-8px;left:50%;transform:translateX(-50%)}
+  .node.n2{bottom:27px;right:-3px}
+  .node.n3{bottom:27px;left:-3px}
+  .node.on{border-color:rgba(103,232,249,.5);box-shadow:0 0 0 4px rgba(6,7,8,1),0 0 0 5px rgba(103,232,249,.4),0 0 34px rgba(103,232,249,.22)}
+  .node .badge{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:#67e8f9;border:2.5px solid #060708}
+  .node .cnt{position:absolute;top:-6px;left:-7px;font-family:"JetBrains Mono",monospace;font-size:6.5px;color:#9aa3b7;background:#0b0d12;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:1px 3px}
+  .e-toggle{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:99px;background:#0f1117;border:1px solid rgba(255,255,255,.11);box-shadow:0 16px 30px -16px #000, inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;user-select:none}
+  .e-sw{width:34px;height:19px;border-radius:99px;background:linear-gradient(135deg,#67e8f9,#818cf8);position:relative;transition:background .3s}
+  .e-sw::after{content:"";position:absolute;top:2.5px;right:2.5px;width:14px;height:14px;border-radius:50%;background:#0b0d12;transition:right .25s, left .25s}
   .e-toggle b{font-size:9px;letter-spacing:.16em;color:#cfd6e4;font-weight:700;font-family:"JetBrains Mono",monospace}
-  .e-meta{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:9.5px;color:#8790a4}
-  .e-meta i{width:4px;height:4px;border-radius:50%;background:#67e8f9;box-shadow:0 0 8px #67e8f9}
-  .e-rules{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .e-rule{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:10px 12px}
-  .e-rule span{display:block;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.18em;color:#788197;text-transform:uppercase}
-  .e-rule b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;letter-spacing:-.02em;margin-top:4px;color:#eef1f8;font-weight:600}
-  .e-rule b em{font-style:normal;font-size:10px;color:#8790a4;margin-left:2px;font-weight:500}
-  .e-rule.full{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .e-rule.full b{margin-top:0}
+  .e-toggle.off .e-sw{background:#252a35}
+  .e-toggle.off .e-sw::after{right:auto;left:2.5px;background:#7c8698}
+  .e-toggle.off b{color:#7c8698}
+  .orbit.paused .orbit-arc{animation-play-state:paused}
+  .orbit.paused .node.on{box-shadow:0 0 0 4px rgba(6,7,8,1),0 0 0 5px rgba(255,255,255,.12),0 0 24px rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+
+  .e-ticker{margin-top:16px;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:11px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07);font-size:9px;color:#8b94a8;min-width:0}
+  .e-live{flex:none;display:flex;align-items:center;gap:4px;font-family:"JetBrains Mono",monospace;font-size:6.5px;letter-spacing:.16em;color:#67e8f9}
+  .e-live i{width:4px;height:4px;border-radius:50%;background:#67e8f9;box-shadow:0 0 8px #67e8f9;animation:blink 2s infinite}
+  .e-ticker p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .e-ticker b{color:#dfe4ef;font-weight:600}
+  .e-ticker time{font-family:"JetBrains Mono",monospace;font-size:7px;color:#5e677b;flex:none}
+
+  .e-cards{display:grid;grid-template-columns:1.25fr .75fr;gap:8px;margin-top:9px}
+  .e-card{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:10px 12px;min-width:0}
+  .e-card .mono{font-family:"JetBrains Mono",monospace;font-size:6.5px;letter-spacing:.18em;color:#788197;text-transform:uppercase;display:block}
+  .e-card .big{font-family:"Space Grotesk",sans-serif;font-size:16px;letter-spacing:-.02em;color:#eef1f8;font-weight:600;margin-top:4px;display:flex;align-items:baseline;gap:6px}
+  .e-card .big em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:7px;color:#67e8f9;letter-spacing:.06em}
+  .sparkline{display:block;width:100%;height:38px;margin-top:4px}
+  .next-fare{font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.03em;color:#f7f9fd;font-weight:600;margin-top:5px;line-height:1}
+  .next-meta{font-size:7.5px;color:#8790a4;margin-top:4px;line-height:1.5}
+  .next-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}
+  .next-bar i{display:block;height:100%;width:92%;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#818cf8)}
+
+  .e-rules{margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .e-rule{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px 11px}
+  .e-rule span{display:block;font-family:"JetBrains Mono",monospace;font-size:6.5px;letter-spacing:.16em;color:#788197;text-transform:uppercase}
+  .e-rule b{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px;letter-spacing:-.02em;margin-top:3px;color:#eef1f8;font-weight:600}
+  .e-rule b em{font-style:normal;font-size:9px;color:#8790a4;margin-left:2px;font-weight:500}
+  .e-rule.full{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px}
+  .e-rule.full b{margin-top:0;font-size:10.5px;letter-spacing:.02em;color:#c3cbd9}
+  .e-rule.full span{font-size:6.5px}
   .e-minisw{width:30px;height:17px;border-radius:99px;background:rgba(103,232,249,.18);border:1px solid rgba(103,232,249,.4);position:relative;flex:none}
   .e-minisw::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#67e8f9}
-  .e-bar{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid rgba(255,255,255,.075);font-size:9.5px;color:#7f889d}
-  .e-bar b{color:#cfd6e4;font-weight:600}
-  .e-bar .fare{font-family:"Space Grotesk",sans-serif;font-size:13px;color:#f4f6fb}
+  .e-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.075);font-size:8.5px;color:#7f889d;font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+  .e-bar b{color:#cfd6e4;font-weight:500}
   .e-nav{position:absolute;left:50%;transform:translateX(-50%);bottom:15px;width:calc(100% - 32px);height:58px;border-radius:18px;display:flex;align-items:center;justify-content:space-around;background:rgba(12,14,19,.9);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 40px -20px #000, inset 0 1px 0 rgba(255,255,255,.06);z-index:12}
-  .e-item{display:flex;align-items:center;justify-content:center;gap:6px;color:#737d92;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:12px;font-family:"Space Grotesk",sans-serif}
+  .e-item{display:flex;align-items:center;justify-content:center;gap:6px;color:#737d92;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:12px;font-family:"Space Grotesk",sans-serif;cursor:pointer}
   .e-item.on{color:#0b0d12;background:#67e8f9;box-shadow:0 0 22px rgba(103,232,249,.35)}
 
   @media (max-width:920px){
@@ -888,7 +929,7 @@
         <div>
           <div class="concept-num">05</div>
           <h2>Orbit <span style="font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.06em">· advance</span></h2>
-          <p>Ek living dashboard: center me aaj ki kamai, uske chaaro taraf platforms as orbiting nodes. Glass, dotted grid, mono labels — modern aur thoda futuristic.</p>
+          <p>Living dashboard: kamai center me, platforms orbit nodes par apne brand marks ke saath, segmented ring, sparkline aur live ticker. Tap the AUTO pill to pause.</p>
         </div>
         <span class="concept-chip" style="color:#67e8f9;border-color:rgba(103,232,249,.35)">Unique</span>
       </div>
@@ -908,44 +949,91 @@
 
           <div class="app e">
             <div class="e-top">
-              <div class="e-brand"><span class="e-mark">z<i></i></span> zupick</div>
+              <div class="e-brand"><span class="e-mark">z<i></i></span> zupick <span class="e-sys">ORBIT</span></div>
               <span class="e-ava">VK</span>
             </div>
 
             <div class="orbit-wrap">
+              <span class="hud tl"><i></i> GPS · Andheri E</span>
+              <span class="hud tr"><i></i> latency · 42 ms</span>
               <div class="orbit-glow"></div>
-              <div class="orbit">
+              <div class="orbit" id="orbit">
                 <span class="orbit-ring"></span>
                 <span class="orbit-ring r2"></span>
                 <span class="orbit-arc"></span>
                 <span class="orbit-arc b"></span>
-                <span class="node n1 on" style="background:#ffcc00">R<span class="badge"></span></span>
-                <span class="node n2" style="background:#e8f1ff">U</span>
-                <span class="node n3" style="background:#ff7a45">P</span>
+                <svg class="orbit-seg" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="96" fill="none" stroke="#F9C935" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="272 603" opacity=".85"/>
+                  <circle cx="100" cy="100" r="96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="199 603" stroke-dashoffset="-278" opacity=".6"/>
+                  <circle cx="100" cy="100" r="96" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="126 603" stroke-dashoffset="-483" opacity=".85"/>
+                </svg>
+                <span class="node n1 on">
+                  <span class="bt rapido"><span>rapido</span></span>
+                  <span class="badge"></span>
+                </span>
+                <span class="node n2">
+                  <span class="bt uber"><span>Uber</span></span>
+                  <span class="cnt">12</span>
+                </span>
+                <span class="node n3">
+                  <span class="bt porter"><span>porter<sup>°</sup></span></span>
+                  <span class="cnt">04</span>
+                </span>
                 <div class="orbit-core">
                   <div>
-                    <div class="orbit-num"><small>₹</small><span class="tnum">1,240</span></div>
+                    <div class="orbit-num"><small>₹</small><span class="tnum" id="orbitAmount">1,240</span></div>
                     <div class="orbit-cap">Today · 18 rides</div>
                     <div class="orbit-sub">92% match · avg ₹69</div>
                   </div>
                 </div>
               </div>
-              <div class="e-toggle"><span class="e-sw"></span><b>AUTO · ON</b></div>
+              <div class="e-toggle" id="autoPill" role="switch" aria-checked="true" tabindex="0">
+                <span class="e-sw"></span><b id="autoLabel">AUTO · ON</b>
+              </div>
             </div>
 
-            <div class="e-meta"><i></i> Rapido accepted 2 min ago · Andheri East</div>
+            <div class="e-ticker">
+              <span class="e-live"><i></i> LIVE</span>
+              <p><b>Rapido</b> accepted · Andheri East → Powai · <b>₹148</b></p>
+              <time>2m</time>
+            </div>
+
+            <div class="e-cards">
+              <div class="e-card">
+                <span class="mono">Earnings · last 6h</span>
+                <div class="big tnum">₹1,240 <em>+18%</em></div>
+                <svg class="sparkline" viewBox="0 0 150 40" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#67e8f9" stop-opacity=".32"/>
+                      <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,32 C10,30 14,24 24,25 S38,18 48,20 62,12 72,14 88,8 98,10 112,6 122,7 138,3 150,4 L150,40 L0,40 Z" fill="url(#sg)"/>
+                  <path d="M0,32 C10,30 14,24 24,25 S38,18 48,20 62,12 72,14 88,8 98,10 112,6 122,7 138,3 150,4" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="150" cy="4" r="2.2" fill="#67e8f9"/>
+                </svg>
+              </div>
+              <div class="e-card">
+                <span class="mono">Next best</span>
+                <div class="next-fare tnum">₹186</div>
+                <div class="next-meta">3.2 km pickup<br/>92% match</div>
+                <div class="next-bar"><i></i></div>
+              </div>
+            </div>
 
             <div class="e-rules">
               <div class="e-rule"><span>Min fare</span><b class="tnum">₹40<em>+</em></b></div>
               <div class="e-rule"><span>Pickup</span><b class="tnum">4<em>km</em></b></div>
               <div class="e-rule"><span>Drop</span><b class="tnum">25<em>km</em></b></div>
               <div class="e-rule"><span>Auto reject</span><b style="font-size:11px;letter-spacing:.04em;color:#67e8f9">LOW FARE</b></div>
-              <div class="e-rule full"><span>Mega pass · Rapido</span><b style="font-size:11px;color:#c3cbd9">29d 14h left</b><span class="e-minisw"></span></div>
+              <div class="e-rule full"><span>Mega pass · Rapido</span><b style="color:#c3cbd9">29d 14h left</b><span class="e-minisw"></span></div>
             </div>
 
             <div class="e-bar">
-              <span>Last ride · <b>Powai</b></span>
-              <span class="fare tnum">₹148</span>
+              <span>LAST · <b>POWAI</b></span>
+              <span>AVG <b>₹69</b></span>
+              <span class="tnum" style="color:#f4f6fb;font-size:12px">₹148</span>
             </div>
 
             <nav class="e-nav">
@@ -983,5 +1071,38 @@
     </p>
   </footer>
 </div>
+
+<script>
+(() => {
+  const pill = document.getElementById('autoPill');
+  const label = document.getElementById('autoLabel');
+  const orbit = document.getElementById('orbit');
+  const amount = document.getElementById('orbitAmount');
+  if (!pill || !label || !orbit) return;
+  let on = true;
+  let timer = null;
+  const start = () => {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!on || !amount) return;
+      const n = Number(amount.textContent.replace(/,/g, '')) + Math.floor(20 + Math.random() * 120);
+      amount.textContent = n.toLocaleString('en-IN');
+    }, 4200);
+  };
+  const toggle = () => {
+    on = !on;
+    pill.classList.toggle('off', !on);
+    pill.setAttribute('aria-checked', String(on));
+    label.textContent = on ? 'AUTO · ON' : 'AUTO · OFF';
+    orbit.classList.toggle('paused', !on);
+    start();
+  };
+  pill.addEventListener('click', toggle);
+  pill.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  start();
+})();
+</script>
 </body>
 </html>
