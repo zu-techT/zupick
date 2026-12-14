@@ -1,33 +1,47 @@
 import 'package:flutter/material.dart';
 
+/// Orbit design language: near-black surfaces, cyan + indigo signal colours,
+/// and quiet technical details instead of heavy gradients.
 class Z {
-  static const bg = Color(0xFF050D09);
-  static const bg2 = Color(0xFF081711);
-  static const surface = Color(0xFF0E1F17);
-  static const surface2 = Color(0xFF14291F);
-  static const green = Color(0xFF19E07A);
-  static const lime = Color(0xFFB8FF5C);
-  static const gold = Color(0xFFF5C451);
-  static const text = Color(0xFFF2F7F3);
-  static const muted = Color(0xFF93AB9E);
-  static const danger = Color(0xFFFF6B6B);
+  static const bg = Color(0xFF060708);
+  static const bg2 = Color(0xFF0A0D12);
+  static const surface = Color(0xFF0F1117);
+  static const surface2 = Color(0xFF161A22);
+  static const panel = Color(0xFF11141B);
+
+  // Semantic accents (names kept for the rest of the app).
+  static const green = Color(0xFF67E8F9); // primary signal
+  static const lime = Color(0xFFA5F3FC); // bright signal
+  static const gold = Color(0xFFA78BFA); // premium / pass accent
+  static const cyan = Color(0xFF67E8F9);
+  static const indigo = Color(0xFF818CF8);
+  static const text = Color(0xFFF4F6FB);
+  static const muted = Color(0xFF8790A4);
+  static const danger = Color(0xFFFB7185);
+  static const ink = Color(0xFF08101A);
 
   static const brandGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [lime, green, Color(0xFF0FC46A)],
+    colors: [Color(0xFF9BF6FF), cyan, indigo],
   );
 
   static const goldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFFFE29A), gold],
+    colors: [Color(0xFFC4B5FD), gold],
   );
 
   static const scaffoldGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF081711), bg],
+    colors: [Color(0xFF0A0D13), bg],
+  );
+
+  static const panelGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0x0AFFFFFF), Color(0x03FFFFFF)],
   );
 
   static ThemeData theme() {
@@ -35,9 +49,9 @@ class Z {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: green,
+        seedColor: cyan,
         brightness: Brightness.dark,
-        primary: green,
+        primary: cyan,
         secondary: gold,
         surface: surface,
         error: danger,
@@ -63,24 +77,59 @@ class Z {
         contentTextStyle: const TextStyle(color: text, fontSize: 13),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      dividerTheme: const DividerThemeData(color: Color(0x1AFFFFFF), space: 1),
+      dividerTheme: const DividerThemeData(color: Color(0x14FFFFFF), space: 1),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: surface,
+        modalBackgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      dialogTheme: DialogTheme(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: cyan,
+        linearTrackColor: Color(0x14FFFFFF),
+        circularTrackColor: Color(0x14FFFFFF),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? cyan.withOpacity(0.34)
+              : const Color(0xFF262B36),
+        ),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? cyan
+              : const Color(0xFF7C8698),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? cyan.withOpacity(0.35)
+              : Colors.white.withOpacity(0.08),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFF0A1913),
-        hintStyle: const TextStyle(color: Color(0xFF6E8679), fontSize: 14),
+        fillColor: const Color(0xFF0B0E14),
+        hintStyle: const TextStyle(color: Color(0xFF5E677B), fontSize: 14),
         labelStyle: const TextStyle(color: muted, fontSize: 13),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 15,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0x1FFFFFFF)),
+          borderSide: const BorderSide(color: Color(0x14FFFFFF)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0x1FFFFFFF)),
+          borderSide: const BorderSide(color: Color(0x14FFFFFF)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: green, width: 1.4),
+          borderSide: const BorderSide(color: cyan, width: 1.4),
         ),
       ),
     );
@@ -106,8 +155,22 @@ class Fmt {
   static String date(DateTime? d, {bool time = false}) {
     if (d == null) return '—';
     final local = d.toLocal();
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final base = '${local.day.toString().padLeft(2, '0')} ${months[local.month - 1]} ${local.year}';
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final base =
+        '${local.day.toString().padLeft(2, '0')} ${months[local.month - 1]} ${local.year}';
     if (!time) return base;
     final h = local.hour % 12 == 0 ? 12 : local.hour % 12;
     final ap = local.hour >= 12 ? 'PM' : 'AM';
@@ -135,10 +198,29 @@ class PlatformStyle {
   final String tagline;
   const PlatformStyle(this.id, this.name, this.short, this.color, this.tagline);
 
-  static const rapido = PlatformStyle('rapido', 'Rapido', 'R', Color(0xFFFFCC00), 'Bike taxi & auto');
-  static const uber = PlatformStyle('uber', 'Uber', 'U', Color(0xFF7FB5FF), 'Cabs & moto');
-  static const porter = PlatformStyle('porter', 'Porter', 'P', Color(0xFFFF7A45), 'Goods & parcels');
+  static const rapido = PlatformStyle(
+    'rapido',
+    'Rapido',
+    'R',
+    Color(0xFFF9C935),
+    'Bike taxi & auto',
+  );
+  static const uber = PlatformStyle(
+    'uber',
+    'Uber',
+    'U',
+    Color(0xFF7FB5FF),
+    'Cabs & moto',
+  );
+  static const porter = PlatformStyle(
+    'porter',
+    'Porter',
+    'P',
+    Color(0xFFFF7A45),
+    'Goods & parcels',
+  );
   static const all = [rapido, uber, porter];
 
-  static PlatformStyle byId(String id) => all.firstWhere((p) => p.id == id, orElse: () => rapido);
+  static PlatformStyle byId(String id) =>
+      all.firstWhere((p) => p.id == id, orElse: () => rapido);
 }

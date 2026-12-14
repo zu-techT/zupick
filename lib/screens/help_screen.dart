@@ -151,7 +151,7 @@ class _HelpScreenState extends State<HelpScreen> {
                       ),
                       child: const Icon(
                         Icons.support_agent_rounded,
-                        color: Color(0xFF04200F),
+                        color: Z.ink,
                         size: 22,
                       ),
                     ),
@@ -277,7 +277,7 @@ class _HelpScreenState extends State<HelpScreen> {
                     MediaQuery.of(context).padding.bottom + 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF07130D).withOpacity(0.98),
+                    color: const Color(0xFF0C0F15).withOpacity(0.98),
                     border: Border(
                       top: BorderSide(color: Colors.white.withOpacity(0.07)),
                     ),
@@ -355,12 +355,12 @@ class _HelpScreenState extends State<HelpScreen> {
                                       padding: EdgeInsets.all(13),
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Color(0xFF04200F),
+                                        color: Z.ink,
                                       ),
                                     )
                                   : const Icon(
                                       Icons.arrow_upward_rounded,
-                                      color: Color(0xFF04200F),
+                                      color: Z.ink,
                                       size: 21,
                                     ),
                             ),
@@ -395,11 +395,7 @@ class _Bubble extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.fromLTRB(13, 10, 13, 8),
         decoration: BoxDecoration(
-          gradient: mine
-              ? LinearGradient(
-                  colors: [Z.green.withOpacity(0.9), const Color(0xFF0FB961)],
-                )
-              : null,
+          gradient: mine ? LinearGradient(colors: [Z.cyan, Z.indigo]) : null,
           color: mine
               ? null
               : (admin
@@ -440,7 +436,7 @@ class _Bubble extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.5,
-                color: mine ? const Color(0xFF03220F) : Z.text,
+                color: mine ? const Color(0xFF06232B) : Z.text,
               ),
             ),
             const SizedBox(height: 3),
@@ -449,7 +445,7 @@ class _Bubble extends StatelessWidget {
               style: TextStyle(
                 fontSize: 8,
                 color: mine
-                    ? const Color(0xFF03220F).withOpacity(0.6)
+                    ? const Color(0xFF06232B).withOpacity(0.6)
                     : Z.muted,
               ),
             ),

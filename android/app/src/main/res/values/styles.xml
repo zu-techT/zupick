@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">#050D09</item>
-        <item name="android:statusBarColor">#050D09</item>
-        <item name="android:navigationBarColor">#050D09</item>
+        <item name="android:windowBackground">#060708</item>
+        <item name="android:statusBarColor">#060708</item>
+        <item name="android:navigationBarColor">#060708</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">#050D09</item>
-        <item name="android:statusBarColor">#050D09</item>
-        <item name="android:navigationBarColor">#050D09</item>
+        <item name="android:windowBackground">#060708</item>
+        <item name="android:statusBarColor">#060708</item>
+        <item name="android:navigationBarColor">#060708</item>
     </style>
 </resources>

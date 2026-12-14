@@ -279,9 +279,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
-                                  color: filter == f.$1
-                                      ? const Color(0xFF04200F)
-                                      : Z.muted,
+                                  color: filter == f.$1 ? Z.ink : Z.muted,
                                 ),
                               ),
                             ),

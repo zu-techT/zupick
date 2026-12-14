@@ -480,7 +480,7 @@ class _AuthScreenState extends State<AuthScreen> {
           child: Text(
             label,
             style: TextStyle(
-              color: active ? const Color(0xFF04200F) : Z.muted,
+              color: active ? Z.ink : Z.muted,
               fontWeight: FontWeight.w700,
               fontSize: 13,
             ),

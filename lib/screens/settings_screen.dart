@@ -351,7 +351,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       child: Text(
                         name.isEmpty ? 'Z' : name[0].toUpperCase(),
                         style: const TextStyle(
-                          color: Color(0xFF04200F),
+                          color: Z.ink,
                           fontWeight: FontWeight.w900,
                           fontSize: 21,
                         ),
@@ -620,7 +620,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     const SizedBox(height: 3),
                     const Text(
                       'Not affiliated with Rapido, Uber or Porter.',
-                      style: TextStyle(color: Color(0xFF5F7A6B), fontSize: 9),
+                      style: TextStyle(color: Z.muted, fontSize: 9),
                     ),
                   ],
                 ),

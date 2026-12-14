@@ -11,7 +11,11 @@ import '../widgets/ui.dart';
 class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenSubscription;
   final VoidCallback onOpenHelp;
-  const HomeScreen({super.key, required this.onOpenSubscription, required this.onOpenHelp});
+  const HomeScreen({
+    super.key,
+    required this.onOpenSubscription,
+    required this.onOpenHelp,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -60,14 +64,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Future<void> _checkService() async {
     final enabled = await NativeBridge.isServiceEnabled();
-    if (mounted && enabled != serviceEnabled) setState(() => serviceEnabled = enabled);
+    if (mounted && enabled != serviceEnabled)
+      setState(() => serviceEnabled = enabled);
   }
 
   Future<void> _syncNative() async {
     final s = settings;
     if (s == null) return;
     final app = AppState.instance;
-    await NativeBridge.pushConfig(s, masterAllowed: app.hasAnyPass, hasPass: app.hasPass);
+    await NativeBridge.pushConfig(
+      s,
+      masterAllowed: app.hasAnyPass,
+      hasPass: app.hasPass,
+    );
   }
 
   Future<void> _save() async {
@@ -95,14 +104,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
     setState(() => s.master = !s.master);
     await _save();
-    if (s.master) showToast(context, 'Auto Accept is ON. Ride offers will be accepted automatically.');
+    if (s.master)
+      showToast(
+        context,
+        'Auto Accept is ON. Ride offers will be accepted automatically.',
+      );
   }
 
   void _passPrompt() {
     showModalBottomSheet(
       context: context,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (_) => Padding(
         padding: const EdgeInsets.fromLTRB(24, 20, 24, 30),
         child: Column(
@@ -118,7 +133,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               child: const Icon(Icons.lock_clock_rounded, color: Z.gold),
             ),
             const SizedBox(height: 14),
-            const Text('Pass required', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+            const Text(
+              'Pass required',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+            ),
             const SizedBox(height: 8),
             const Text(
               'Auto Accept works only while a pass is active for that platform. Activate a 1 day pass from ₹20 and it starts instantly.',
@@ -143,8 +161,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _openPlatformSettings(PlatformStyle platform) async {
     final s = settings!;
     final p = s.forPlatform(platform.id);
-    final minCtrl = TextEditingController(text: p.minFare == 0 ? '' : p.minFare.toStringAsFixed(0));
-    final maxCtrl = TextEditingController(text: p.maxFare == 0 ? '' : p.maxFare.toStringAsFixed(0));
+    final minCtrl = TextEditingController(
+      text: p.minFare == 0 ? '' : p.minFare.toStringAsFixed(0),
+    );
+    final maxCtrl = TextEditingController(
+      text: p.maxFare == 0 ? '' : p.maxFare.toStringAsFixed(0),
+    );
     final includeCtrl = TextEditingController(text: p.include);
     final excludeCtrl = TextEditingController(text: p.exclude);
     var pickup = p.maxPickup;
@@ -155,7 +177,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       context: context,
       isScrollControlled: true,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
           final bottom = MediaQuery.of(ctx).viewInsets.bottom;
@@ -169,7 +193,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     child: Container(
                       width: 44,
                       height: 4,
-                      decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -181,12 +208,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('${platform.name} auto accept setting',
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
+                            Text(
+                              '${platform.name} auto accept setting',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.3,
+                              ),
+                            ),
                             const SizedBox(height: 2),
                             Text(
-                              hasPass ? 'Pass active · rules apply instantly' : 'Pass required for auto accept',
-                              style: TextStyle(color: hasPass ? Z.green : Z.gold, fontSize: 11.5),
+                              hasPass
+                                  ? 'Pass active · rules apply instantly'
+                                  : 'Pass required for auto accept',
+                              style: TextStyle(
+                                color: hasPass ? Z.green : Z.gold,
+                                fontSize: 11.5,
+                              ),
                             ),
                           ],
                         ),
@@ -197,20 +235,37 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   Row(
                     children: [
                       Expanded(
-                        child: _numberField(minCtrl, 'Min fare (₹)', 'No minimum'),
+                        child: _numberField(
+                          minCtrl,
+                          'Min fare (₹)',
+                          'No minimum',
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: _numberField(maxCtrl, 'Max fare (₹)', 'Unlimited'),
+                        child: _numberField(
+                          maxCtrl,
+                          'Max fare (₹)',
+                          'Unlimited',
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
-                  const Text('Auto accept only rides inside this fare range.',
-                      style: TextStyle(color: Z.muted, fontSize: 10.5)),
+                  const Text(
+                    'Auto accept only rides inside this fare range.',
+                    style: TextStyle(color: Z.muted, fontSize: 10.5),
+                  ),
                   const SizedBox(height: 18),
-                  const Text('MAX PICKUP RANGE',
-                      style: TextStyle(fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: Z.muted)),
+                  const Text(
+                    'MAX PICKUP RANGE',
+                    style: TextStyle(
+                      fontSize: 10,
+                      letterSpacing: 1.2,
+                      fontWeight: FontWeight.w800,
+                      color: Z.muted,
+                    ),
+                  ),
                   const SizedBox(height: 9),
                   Wrap(
                     spacing: 8,
@@ -221,19 +276,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           onTap: () => setSheet(() => pickup = km),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 160),
-                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 9,
+                            ),
                             decoration: BoxDecoration(
-                              color: pickup == km ? Z.green : Colors.white.withOpacity(0.05),
+                              color: pickup == km
+                                  ? Z.green
+                                  : Colors.white.withOpacity(0.05),
                               borderRadius: BorderRadius.circular(999),
                               border: Border.all(
-                                  color: pickup == km ? Colors.transparent : Colors.white.withOpacity(0.12)),
+                                color: pickup == km
+                                    ? Colors.transparent
+                                    : Colors.white.withOpacity(0.12),
+                              ),
                             ),
                             child: Text(
                               '${km.toStringAsFixed(0)} km',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: pickup == km ? const Color(0xFF04200F) : Z.text,
+                                color: pickup == km ? Z.ink : Z.text,
                               ),
                             ),
                           ),
@@ -241,8 +304,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text('Pickup beyond ${pickup.toStringAsFixed(0)} km is skipped.',
-                      style: const TextStyle(color: Z.muted, fontSize: 10.5)),
+                  Text(
+                    'Pickup beyond ${pickup.toStringAsFixed(0)} km is skipped.',
+                    style: const TextStyle(color: Z.muted, fontSize: 10.5),
+                  ),
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -255,9 +320,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       value: autoReject,
                       onChanged: (v) => setSheet(() => autoReject = v),
                       activeTrackColor: Z.green,
-                      title: const Text('Auto Reject', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
-                      subtitle: const Text('Reject rides outside your range automatically',
-                          style: TextStyle(fontSize: 10.5, color: Z.muted)),
+                      title: const Text(
+                        'Auto Reject',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        'Reject rides outside your range automatically',
+                        style: TextStyle(fontSize: 10.5, color: Z.muted),
+                      ),
                       dense: true,
                     ),
                   ),
@@ -290,7 +363,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       p.include = includeCtrl.text.trim();
                       p.exclude = excludeCtrl.text.trim();
                       if (p.maxFare > 0 && p.minFare > p.maxFare) {
-                        showToast(ctx, 'Minimum fare cannot be more than maximum fare', error: true);
+                        showToast(
+                          ctx,
+                          'Minimum fare cannot be more than maximum fare',
+                          error: true,
+                        );
                         return;
                       }
                       await _save();
@@ -326,7 +403,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     excludeCtrl.dispose();
   }
 
-  Widget _numberField(TextEditingController controller, String label, String hint) {
+  Widget _numberField(
+    TextEditingController controller,
+    String label,
+    String hint,
+  ) {
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
@@ -344,8 +425,24 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final account = app.account;
         final name = account?.user.name.split(' ').first ?? 'Captain';
         final hour = DateTime.now().hour;
-        final greet = hour < 12 ? s.goodMorning : (hour < 17 ? s.goodAfternoon : s.goodEvening);
-        final activeSubs = account?.subscriptions.where((x) => x.active).toList() ?? [];
+        final greet = hour < 12
+            ? s.goodMorning
+            : (hour < 17 ? s.goodAfternoon : s.goodEvening);
+        final activeSubs =
+            account?.subscriptions.where((x) => x.active).toList() ?? [];
+        final armed = settings == null
+            ? 0
+            : PlatformStyle.all
+                  .where(
+                    (p) =>
+                        _effectiveMaster &&
+                        settings!.forPlatform(p.id).enabled &&
+                        app.hasPass(p.id),
+                  )
+                  .length;
+        final passMs = activeSubs.isEmpty
+            ? 0
+            : activeSubs.map((x) => x.msLeft).reduce((a, b) => a < b ? a : b);
 
         if (settings == null) {
           return const Center(child: CircularProgressIndicator(color: Z.green));
@@ -365,58 +462,131 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               children: [
                 Row(
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(greet.toUpperCase(),
-                              style: const TextStyle(
-                                  fontSize: 9.5, letterSpacing: 1.6, color: Z.muted, fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 3),
-                          Text('Hi, $name',
-                              style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
-                        ],
+                    const ZMark(size: 30),
+                    const SizedBox(width: 9),
+                    const Text(
+                      'zupick',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5,
                       ),
                     ),
+                    const SizedBox(width: 7),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Z.cyan.withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: Z.cyan.withOpacity(0.28)),
+                      ),
+                      child: const Text(
+                        'ORBIT',
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 6.5,
+                          letterSpacing: 1.6,
+                          color: Z.cyan,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
                     GestureDetector(
                       onTap: widget.onOpenHelp,
                       child: Container(
-                        width: 38,
-                        height: 38,
-                        margin: const EdgeInsets.only(right: 8),
+                        width: 34,
+                        height: 34,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.05),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.white.withOpacity(0.09)),
+                          color: Colors.white.withOpacity(0.04),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.09),
+                          ),
                         ),
-                        child: const Icon(Icons.support_agent_rounded, size: 19, color: Z.muted),
+                        child: const Icon(
+                          Icons.support_agent_rounded,
+                          size: 17,
+                          color: Z.muted,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
-                      width: 40,
-                      height: 40,
-                      decoration: const BoxDecoration(gradient: Z.brandGradient, shape: BoxShape.circle),
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        gradient: Z.brandGradient,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Z.cyan.withOpacity(0.25),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
                       alignment: Alignment.center,
                       child: Text(
                         name.isEmpty ? 'Z' : name[0].toUpperCase(),
                         style: const TextStyle(
-                            color: Color(0xFF04200F), fontWeight: FontWeight.w900, fontSize: 16),
+                          color: Z.ink,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
+                        ),
                       ),
                     ),
                   ],
                 ),
-                if (app.config?.announcement != null && app.config!.announcement!.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                Text(
+                  greet.toUpperCase(),
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 8.5,
+                    letterSpacing: 2,
+                    color: Z.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Hi, $name',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.7,
+                  ),
+                ),
+                if (app.config?.announcement != null &&
+                    app.config!.announcement!.isNotEmpty) ...[
                   const SizedBox(height: 14),
                   GlassCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
                     borderColor: Z.gold.withOpacity(0.3),
                     child: Row(
                       children: [
-                        const Icon(Icons.campaign_rounded, color: Z.gold, size: 18),
+                        const Icon(
+                          Icons.campaign_rounded,
+                          color: Z.gold,
+                          size: 18,
+                        ),
                         const SizedBox(width: 9),
                         Expanded(
-                          child: Text(app.config!.announcement!,
-                              style: const TextStyle(fontSize: 12, color: Color(0xFFFFE5AC), height: 1.4)),
+                          child: Text(
+                            app.config!.announcement!,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFFE9E2FF),
+                              height: 1.4,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -433,9 +603,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       itemBuilder: (context, i) {
                         final sub = activeSubs[i];
                         final meta = PlatformStyle.byId(sub.platform);
-                        final left = Fmt.left((sub.endsAt?.difference(DateTime.now()).inMilliseconds) ?? 0);
+                        final left = Fmt.left(
+                          (sub.endsAt
+                                  ?.difference(DateTime.now())
+                                  .inMilliseconds) ??
+                              0,
+                        );
                         return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 11,
+                            vertical: 7,
+                          ),
                           decoration: BoxDecoration(
                             color: Z.green.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(999),
@@ -446,11 +624,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               Container(
                                 width: 7,
                                 height: 7,
-                                decoration: const BoxDecoration(color: Z.green, shape: BoxShape.circle),
+                                decoration: const BoxDecoration(
+                                  color: Z.green,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
                               const SizedBox(width: 6),
-                              Text('${meta.name} · $left',
-                                  style: const TextStyle(color: Color(0xFFBFFFD8), fontSize: 10.5, fontWeight: FontWeight.w600)),
+                              Text(
+                                '${meta.name} · $left',
+                                style: const TextStyle(
+                                  color: Color(0xFFD7F8FF),
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ],
                           ),
                         );
@@ -461,33 +648,65 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   GestureDetector(
                     onTap: widget.onOpenSubscription,
                     child: Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF123A27), Color(0xFF0A2016)],
+                        gradient: LinearGradient(
+                          colors: [
+                            Z.indigo.withOpacity(0.18),
+                            Colors.white.withOpacity(0.015),
+                          ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Z.gold.withOpacity(0.25)),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: Z.gold.withOpacity(0.28)),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.workspace_premium_rounded, color: Z.gold, size: 30),
-                          const SizedBox(width: 13),
+                          Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: Z.gold.withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(11),
+                              border: Border.all(
+                                color: Z.gold.withOpacity(0.22),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.workspace_premium_rounded,
+                              color: Z.gold,
+                              size: 21,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
                           const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Activate your pass',
-                                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                                Text(
+                                  'Activate your pass',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 14.5,
+                                  ),
+                                ),
                                 SizedBox(height: 3),
-                                Text('Passes from ₹20/day · instant UPI activation',
-                                    style: TextStyle(color: Z.muted, fontSize: 11.5)),
+                                Text(
+                                  'Passes from ₹20/day · instant UPI activation',
+                                  style: TextStyle(
+                                    color: Z.muted,
+                                    fontSize: 11,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right_rounded, color: Z.gold),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            color: Z.gold,
+                            size: 20,
+                          ),
                         ],
                       ),
                     ),
@@ -508,72 +727,129 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           width: 34,
                           height: 34,
                           decoration: BoxDecoration(
-                              color: Z.gold.withOpacity(0.12), borderRadius: BorderRadius.circular(10)),
-                          child: const Icon(Icons.accessibility_new_rounded, color: Z.gold, size: 19),
+                            color: Z.gold.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.accessibility_new_rounded,
+                            color: Z.gold,
+                            size: 19,
+                          ),
                         ),
                         const SizedBox(width: 11),
                         const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Enable accessibility service',
-                                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                              Text(
+                                'Enable accessibility service',
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                               SizedBox(height: 2),
-                              Text('Required for zupick to tap Accept for you',
-                                  style: TextStyle(color: Z.muted, fontSize: 10.5)),
+                              Text(
+                                'Required for zupick to tap Accept for you',
+                                style: TextStyle(
+                                  color: Z.muted,
+                                  fontSize: 10.5,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 13, color: Z.gold),
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 13,
+                          color: Z.gold,
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 14),
                 ],
                 GlassCard(
-                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                   gradient: LinearGradient(
-                    colors: _effectiveMaster
-                        ? [Z.green.withOpacity(0.16), Colors.white.withOpacity(0.02)]
-                        : [Colors.white.withOpacity(0.06), Colors.white.withOpacity(0.02)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
+                    colors: _effectiveMaster
+                        ? [
+                            Z.cyan.withOpacity(0.10),
+                            Z.indigo.withOpacity(0.05),
+                            Colors.white.withOpacity(0.015),
+                          ]
+                        : [
+                            Colors.white.withOpacity(0.045),
+                            Colors.white.withOpacity(0.012),
+                          ],
                   ),
-                  borderColor: _effectiveMaster ? Z.green.withOpacity(0.35) : null,
+                  borderColor: _effectiveMaster
+                      ? Z.cyan.withOpacity(0.28)
+                      : null,
                   child: Column(
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(s.autoAccept,
-                                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: -0.3)),
-                              const SizedBox(height: 2),
-                              const Text('Master switch for all platforms',
-                                  style: TextStyle(color: Z.muted, fontSize: 11)),
-                            ],
+                          Text(
+                            s.autoAccept.toUpperCase(),
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontSize: 8.5,
+                              letterSpacing: 1.8,
+                              color: Z.muted,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
+                          const Spacer(),
                           ZPill(
                             label: _effectiveMaster ? 'RUNNING' : 'PAUSED',
-                            color: _effectiveMaster ? Z.green : Z.muted,
+                            color: _effectiveMaster ? Z.cyan : Z.muted,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      GlowRing(
+                        active: _effectiveMaster,
+                        label: _effectiveMaster
+                            ? 'AUTO\nACCEPT\nON'
+                            : 'AUTO\nACCEPT\nOFF',
+                        onTap: busy ? null : _toggleMaster,
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          _MiniStat(
+                            label: 'PASS',
+                            value: activeSubs.isEmpty
+                                ? 'NONE'
+                                : Fmt.left(passMs).replaceAll(' left', ''),
+                            color: activeSubs.isEmpty ? Z.muted : Z.gold,
+                          ),
+                          const _VDivider(),
+                          _MiniStat(
+                            label: 'APPS',
+                            value: '$armed/3',
+                            color: armed > 0 ? Z.cyan : Z.muted,
+                          ),
+                          const _VDivider(),
+                          _MiniStat(
+                            label: 'ACCESS',
+                            value: serviceEnabled ? 'ON' : 'OFF',
+                            color: serviceEnabled ? Z.cyan : Z.danger,
                           ),
                         ],
                       ),
                       const SizedBox(height: 10),
-                      GlowRing(
-                        active: _effectiveMaster,
-                        label: _effectiveMaster ? 'AUTO\nACCEPT\nON' : 'AUTO\nACCEPT\nOFF',
-                        onTap: busy ? null : _toggleMaster,
-                      ),
-                      const SizedBox(height: 8),
                       Text(
                         !app.hasAnyPass
                             ? 'Activate a pass to switch on auto accept'
                             : (!serviceEnabled
-                                ? 'Tap to enable accessibility'
-                                : (_effectiveMaster ? 'Tap to pause auto accept' : 'Tap to start auto accepting')),
+                                  ? 'Tap to enable accessibility'
+                                  : (_effectiveMaster
+                                        ? 'Tap the ring to pause auto accept'
+                                        : 'Tap the ring to start auto accepting')),
                         style: const TextStyle(color: Z.muted, fontSize: 11),
                       ),
                     ],
@@ -583,7 +859,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 SectionHeading(
                   title: s.platforms,
                   subtitle: 'Tap a card to set fare and pickup rules',
-                  action: const ZPill(label: '3 APPS', color: Z.gold, outlined: true),
+                  action: const ZPill(
+                    label: '3 APPS',
+                    color: Z.gold,
+                    outlined: true,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 for (final platform in PlatformStyle.all) ...[
@@ -591,12 +871,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     platform: platform,
                     enabled: settings!.forPlatform(platform.id).enabled,
                     hasPass: app.hasPass(platform.id),
-                    armed: _effectiveMaster && settings!.forPlatform(platform.id).enabled && app.hasPass(platform.id),
+                    armed:
+                        _effectiveMaster &&
+                        settings!.forPlatform(platform.id).enabled &&
+                        app.hasPass(platform.id),
                     minFare: settings!.forPlatform(platform.id).minFare,
                     maxPickup: settings!.forPlatform(platform.id).maxPickup,
                     onToggle: (value) async {
-                      if (value && !app.hasPass(platform.id)) return _passPrompt();
-                      setState(() => settings!.forPlatform(platform.id).enabled = value);
+                      if (value && !app.hasPass(platform.id))
+                        return _passPrompt();
+                      setState(
+                        () =>
+                            settings!.forPlatform(platform.id).enabled = value,
+                      );
                       await _save();
                     },
                     onOpen: () => _openPlatformSettings(platform),
@@ -613,7 +900,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       const Expanded(
                         child: Text(
                           'zupick only taps accept/reject in supported driver apps. It never logs in to your Rapido, Uber or Porter account.',
-                          style: TextStyle(color: Z.muted, fontSize: 10.5, height: 1.45),
+                          style: TextStyle(
+                            color: Z.muted,
+                            fontSize: 10.5,
+                            height: 1.45,
+                          ),
                         ),
                       ),
                     ],
@@ -652,25 +943,35 @@ class _PlatformCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
-      borderColor: armed ? Z.green.withOpacity(0.3) : null,
+      padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+      borderColor: armed ? Z.cyan.withOpacity(0.24) : null,
       onTap: onOpen,
       child: Row(
         children: [
-          PlatformBadge(platform),
-          const SizedBox(width: 12),
+          PlatformBadge(platform, size: 40),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Text(platform.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                    const SizedBox(width: 7),
+                    Text(
+                      platform.name,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
                     if (!hasPass)
-                      const ZPill(label: 'PASS', color: Z.gold, icon: Icons.lock_rounded)
+                      const ZPill(
+                        label: 'PASS',
+                        color: Z.gold,
+                        icon: Icons.lock_rounded,
+                      )
                     else if (armed)
-                      const ZPill(label: 'ON', color: Z.green),
+                      const ZPill(label: 'ON', color: Z.cyan),
                   ],
                 ),
                 const SizedBox(height: 3),
@@ -683,24 +984,84 @@ class _PlatformCard extends StatelessWidget {
               ],
             ),
           ),
-          Switch(
-            value: enabled && hasPass,
-            activeTrackColor: Z.green,
-            onChanged: onToggle,
+          Transform.scale(
+            scale: 0.82,
+            child: Switch(
+              value: enabled && hasPass,
+              activeTrackColor: Z.cyan,
+              onChanged: onToggle,
+            ),
           ),
           GestureDetector(
             onTap: onOpen,
             child: Container(
               padding: const EdgeInsets.all(7),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withOpacity(0.04),
                 borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: Colors.white.withOpacity(0.07)),
               ),
-              child: const Icon(Icons.tune_rounded, size: 16, color: Z.muted),
+              child: const Icon(Icons.tune_rounded, size: 15, color: Z.muted),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _MiniStat extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color color;
+  const _MiniStat({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w800,
+              color: color,
+              letterSpacing: -0.2,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'monospace',
+              fontSize: 7,
+              letterSpacing: 1.5,
+              color: Z.muted,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VDivider extends StatelessWidget {
+  const _VDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 1,
+      height: 24,
+      color: Colors.white.withOpacity(0.07),
     );
   }
 }

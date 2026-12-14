@@ -121,9 +121,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w900,
-                                    color: active
-                                        ? const Color(0xFF04200F)
-                                        : Z.muted,
+                                    color: active ? Z.ink : Z.muted,
                                   ),
                                 ),
                               ),

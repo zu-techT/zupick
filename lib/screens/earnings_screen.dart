@@ -138,7 +138,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
               GlassCard(
                 padding: const EdgeInsets.all(20),
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF14402C), Color(0xFF0A2117)],
+                  colors: [Color(0xFF141A2A), Color(0xFF080B12)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -157,7 +157,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                           ),
                           child: const Icon(
                             Icons.account_balance_wallet_rounded,
-                            color: Color(0xFF2A1C00),
+                            color: Z.ink,
                             size: 20,
                           ),
                         ),

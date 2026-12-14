@@ -16,7 +16,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _scale;
   String? _error;
@@ -24,8 +25,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-      ..forward();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..forward();
     _scale = CurvedAnimation(parent: _controller, curve: Curves.easeOutBack);
     _boot();
   }
@@ -49,11 +52,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     final target = !chosen
         ? const LanguageScreen(fromSplash: true)
         : (!Api.instance.loggedIn ? const AuthScreen() : const ShellScreen());
-    Navigator.of(context).pushReplacement(PageRouteBuilder(
-      pageBuilder: (_, __, ___) => target,
-      transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
-      transitionDuration: const Duration(milliseconds: 450),
-    ));
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        pageBuilder: (_, __, ___) => target,
+        transitionsBuilder: (_, anim, __, child) =>
+            FadeTransition(opacity: anim, child: child),
+        transitionDuration: const Duration(milliseconds: 450),
+      ),
+    );
   }
 
   @override
@@ -75,13 +81,38 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 scale: _scale,
                 child: Column(
                   children: [
-                    const ZLogo(size: 84, wordmark: false),
-                    const SizedBox(height: 18),
-                    const Text('zupick',
-                        style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: -1)),
-                    const SizedBox(height: 6),
-                    const Text('AUTO-ACCEPT ASSISTANT',
-                        style: TextStyle(fontSize: 9.5, letterSpacing: 3, color: Z.muted, fontWeight: FontWeight.w700)),
+                    const ZLogo(size: 88, wordmark: false),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'zupick',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Z.cyan.withOpacity(0.07),
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: Z.cyan.withOpacity(0.22)),
+                      ),
+                      child: const Text(
+                        'AUTO-ACCEPT · ORBIT',
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 7.5,
+                          letterSpacing: 2.2,
+                          color: Z.cyan,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -89,9 +120,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               if (_error != null) ...[
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 36),
-                  child: Text(_error!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Z.danger, fontSize: 13, height: 1.5)),
+                  child: Text(
+                    _error!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Z.danger,
+                      fontSize: 13,
+                      height: 1.5,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 ZButton(
@@ -120,8 +157,10 @@ class _Dots extends StatefulWidget {
 }
 
 class _DotsState extends State<_Dots> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))
-    ..repeat();
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat();
 
   @override
   void dispose() {
