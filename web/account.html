@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My account · zupick</title>
+<meta name="theme-color" content="#040a07" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<style>
+  .pass-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .plan-option { border:1px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; background:rgba(0,0,0,.2); transition:.18s; position:relative; }
+  .plan-option:hover { border-color:var(--line-2); }
+  .plan-option.active { border-color:rgba(25,224,122,.6); background:var(--green-soft); }
+  .plan-option .d { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+  .plan-option .p { font-size:22px; font-weight:800; margin:6px 0 0; }
+  .plan-option .m { font-size:11px; color:var(--muted); }
+  .plan-option .tag { position:absolute; top:9px; right:9px; font-size:9px; color:var(--gold); font-weight:700; }
+  .avatar { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:18px; color:#04200f; background:linear-gradient(135deg,#b8ff5c,#19e07a); }
+  @media (max-width:760px){ .pass-grid{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="zupick" /><span>zupick</span></a>
+    <div class="top-links">
+      <a href="/#pricing" class="hide-sm">Passes</a>
+      <a href="/help">Help</a>
+      <a href="#" id="nav-logout" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div id="loading" class="panel pad-lg center muted">Loading your account…</div>
+
+    <div id="account" class="hidden">
+      <div class="row between wrap-flex" style="margin-bottom:24px;align-items:flex-start">
+        <div class="row" style="gap:14px">
+          <div class="avatar" id="avatar">V</div>
+          <div>
+            <div class="eyebrow">Captain dashboard</div>
+            <h1 class="section-title" id="hello" style="margin-top:4px">Hi, Captain</h1>
+            <div class="small muted" id="phone-line">+91 ••••</div>
+          </div>
+        </div>
+        <div class="row" style="gap:8px">
+          <span class="badge green"><span class="dot"></span> <span id="active-count">0 passes active</span></span>
+          <a class="btn btn-primary btn-sm" href="#buy">Buy / renew pass</a>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:26px">
+        <div class="stat-card"><small>Active passes</small><b id="stat-passes">0</b><span class="up">Auto-accept ready</span></div>
+        <div class="stat-card"><small>Total spent</small><b id="stat-spent">₹0</b><span class="up">All orders</span></div>
+        <div class="stat-card"><small>Referral earnings</small><b id="stat-earn" style="color:var(--gold)">₹0</b><span class="up">Credited wallet</span></div>
+        <div class="stat-card"><small>Referral code</small><b id="stat-code" style="font-size:20px;letter-spacing:.06em">—</b><span class="up" id="stat-refs">0 friends joined</span></div>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px">My subscriptions</h2>
+      <div class="pass-grid" id="passes"></div>
+
+      <div class="grid-2" style="margin-top:26px" id="buy">
+        <section class="panel pad-lg">
+          <div class="eyebrow">Buy a pass</div>
+          <h2 class="section-title" style="margin:8px 0 16px;font-size:21px">Choose platform &amp; duration</h2>
+          <div class="plan-tabs" id="buy-platforms" style="margin-bottom:16px"></div>
+          <div id="buy-plans" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+          <div class="divider"></div>
+          <div class="field">
+            <label for="coupon">Coupon code</label>
+            <div class="inline-field">
+              <input class="input" id="coupon" placeholder="ZUPICK10" style="text-transform:uppercase" />
+              <button class="btn btn-ghost btn-sm" id="apply-coupon" type="button">Apply</button>
+            </div>
+            <span class="hint" id="coupon-hint">Try ZUPICK10 for 10% off</span>
+          </div>
+          <div class="summary-row" style="margin-top:12px"><span>Total payable</span><span id="buy-total">—</span></div>
+          <button class="btn btn-primary btn-block" id="buy-now" style="margin-top:8px">Pay &amp; activate</button>
+          <p class="hint center" style="margin-top:8px">UPI · Razorpay · Instant activation</p>
+        </section>
+
+        <div class="stack-lg">
+          <section class="panel pad-lg">
+            <div class="row between" style="margin-bottom:6px">
+              <div>
+                <div class="eyebrow">Refer &amp; earn</div>
+                <h2 class="section-title" style="font-size:20px;margin-top:6px">₹25 per captain friend</h2>
+              </div>
+              <span class="badge gold">Referral</span>
+            </div>
+            <p class="sub small">Share your code. When a friend buys their first pass, your wallet gets ₹25.</p>
+            <div class="upi-id" style="margin:14px 0 10px">
+              <b id="ref-big" style="font-size:16px;letter-spacing:.1em">—</b>
+              <button class="btn btn-ghost btn-sm" id="copy-ref" style="padding:4px 9px">Copy</button>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn btn-primary btn-sm" id="share-ref" style="flex:1">Share invite</button>
+              <a class="btn btn-ghost btn-sm" href="https://t.me/zupick_official" target="_blank" rel="noopener">Telegram</a>
+            </div>
+            <div class="divider"></div>
+            <div id="ref-list" class="stack" style="gap:8px"></div>
+          </section>
+
+          <section class="panel pad-lg">
+            <div class="eyebrow">Profile</div>
+            <div class="stack" style="margin-top:12px">
+              <div class="field"><label>Name</label><input class="input" id="prof-name" /></div>
+              <div class="field"><label>Email</label><input class="input" id="prof-email" type="email" placeholder="optional" /></div>
+              <div class="field"><label>Language</label>
+                <select id="prof-language">
+                  <option value="en">English</option>
+                  <option value="hi">हिन्दी</option>
+                  <option value="mr">मराठी</option>
+                  <option value="kn">ಕನ್ನಡ</option>
+                  <option value="te">తెలుగు</option>
+                </select>
+              </div>
+              <button class="btn btn-ghost" id="save-profile" type="button">Save profile</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin:30px 0 14px">Payment history</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order</th><th>Platform</th><th>Pass</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/account.js"></script>
+</body>
+</html>

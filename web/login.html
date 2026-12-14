@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login · zupick</title>
+<meta name="theme-color" content="#040a07" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="zupick" /><span>zupick</span></a>
+    <div class="top-links">
+      <a href="/#pricing" class="hide-sm">Passes</a>
+      <a href="/help">Help</a>
+      <a class="btn btn-ghost btn-sm" href="/admin">Admin</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="/assets/logo.svg" alt="zupick" /></div>
+    <div class="auth-head">
+      <h1 id="auth-title">Welcome back, Captain</h1>
+      <p id="auth-sub">Login to manage your pass, history and earnings.</p>
+    </div>
+
+    <div class="panel pad">
+      <div class="tabs" style="margin-bottom:20px">
+        <button class="active" data-mode="login">Login</button>
+        <button data-mode="register">Create account</button>
+      </div>
+
+      <form id="auth-form" class="stack" novalidate>
+        <div class="field" data-only="register">
+          <label for="name">Full name</label>
+          <input class="input" id="name" autocomplete="name" placeholder="e.g. Vikas Pathak" />
+        </div>
+        <div class="field" data-only="register">
+          <label for="email">Email <span class="muted small">(optional)</span></label>
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input class="input" id="phone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 digit mobile number" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="inline-field">
+            <input class="input" id="password" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" />
+            <button class="btn btn-ghost btn-sm" type="button" id="toggle-pass" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="field" data-only="register">
+          <label for="referral">Referral code <span class="muted small">(optional)</span></label>
+          <input class="input" id="referral" placeholder="e.g. VIKAS2X4Q" style="text-transform:uppercase" />
+        </div>
+        <div id="auth-error" class="hidden" style="color:#ff9d9d;font-size:13px;background:rgba(255,112,112,.08);border:1px solid rgba(255,112,112,.25);padding:10px 12px;border-radius:12px"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="auth-submit">Login</button>
+        <div class="row between small muted">
+          <span>By continuing you agree to our <a class="link" href="/terms">Terms</a>.</span>
+          <a class="link" href="#" id="forgot-link">Forgot password?</a>
+        </div>
+      </form>
+
+      <div id="forgot-box" class="stack hidden" style="margin-top:4px">
+        <hr class="divider" />
+        <div class="row between">
+          <b style="font-size:14px">Reset password</b>
+          <button class="btn btn-ghost btn-sm" id="forgot-close" type="button">Close</button>
+        </div>
+        <div class="field">
+          <label>Registered mobile</label>
+          <input class="input" id="forgot-phone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile" />
+        </div>
+        <button class="btn btn-ghost btn-sm" id="otp-send" type="button">Send OTP</button>
+        <div class="field hidden" id="otp-fields">
+          <label>OTP (check with support in demo mode)</label>
+          <input class="input" id="forgot-otp" inputmode="numeric" maxlength="6" placeholder="6 digit code" />
+          <label style="margin-top:6px">New password</label>
+          <input class="input" id="forgot-pass" type="password" placeholder="New password" />
+          <button class="btn btn-primary btn-sm" id="otp-verify" type="button" style="margin-top:8px">Reset password</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="switch-auth">
+      <span id="switch-text">New to zupick?</span>
+      <a class="link" href="#" id="switch-mode">Create an account</a>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/login.js"></script>
+</body>
+</html>

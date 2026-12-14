@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">#050D09</item>
+        <item name="android:statusBarColor">#050D09</item>
+        <item name="android:navigationBarColor">#050D09</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowBackground">#050D09</item>
+        <item name="android:statusBarColor">#050D09</item>
+        <item name="android:navigationBarColor">#050D09</item>
     </style>
 </resources>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin · zupick</title>
+<meta name="theme-color" content="#040a07" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner" style="width:min(1240px,94vw)">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="zupick" /><span>zupick</span>
+      <span class="badge gold" style="margin-left:6px">ADMIN</span>
+    </a>
+    <div class="top-links">
+      <a href="/" class="hide-sm">View site</a>
+      <span id="admin-mail" class="small muted"></span>
+      <button class="btn btn-ghost btn-sm hidden" id="logout-btn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main id="login-view" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="/assets/logo.svg" alt="zupick" /></div>
+    <div class="auth-head">
+      <h1>zupick admin</h1>
+      <p>Payments, users, passes and support — all in one place.</p>
+    </div>
+    <form class="panel pad stack" id="login-form">
+      <div class="field"><label for="admin-email">Email</label><input class="input" id="admin-email" type="email" placeholder="admin@zupick.app" autocomplete="username" /></div>
+      <div class="field"><label for="admin-pass">Password</label><input class="input" id="admin-pass" type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+      <div id="login-error" class="hidden" style="color:#ff9d9d;font-size:13px"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="login-btn">Login to dashboard</button>
+      <p class="hint center">Admin access is limited to the zupick operations team.</p>
+    </form>
+  </div>
+</main>
+
+<main id="admin-view" class="hidden">
+  <div class="admin-shell wrap-none" style="width:100%">
+    <aside class="side" style="padding-left:max(14px, calc((100vw - 1240px)/2))">
+      <a href="#" class="active" data-view="dashboard">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="#" data-view="orders">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+        Orders <span id="badge-review" class="badge gold hidden" style="margin-left:auto">0</span>
+      </a>
+      <a href="#" data-view="users">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5M16 5.5a3 3 0 0 1 0 5.8M18 20c0-2.2-.8-3.7-2-4.6"/></svg>
+        Users
+      </a>
+      <a href="#" data-view="plans">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+        Plans
+      </a>
+      <a href="#" data-view="coupons">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6Z"/><path d="M13 6v12"/></svg>
+        Coupons
+      </a>
+      <a href="#" data-view="support">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>
+        Support
+      </a>
+      <a href="#" data-view="settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+        Settings
+      </a>
+      <div class="sep"></div>
+      <a href="/" target="_blank">↗ Open website</a>
+      <div class="side-foot">zupick admin · v1.2</div>
+    </aside>
+
+    <section style="padding:26px;min-width:0">
+      <!-- dashboard -->
+      <div class="view" id="view-dashboard">
+        <div class="row between wrap-flex" style="margin-bottom:20px">
+          <div><div class="eyebrow">Overview</div><h1 class="section-title">Dashboard</h1></div>
+          <button class="btn btn-ghost btn-sm" data-refresh>Refresh</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:20px">
+          <div class="stat-card"><small>Revenue today</small><b id="s-today">₹0</b><span class="up">Paid orders</span></div>
+          <div class="stat-card"><small>Revenue · 30 days</small><b id="s-month">₹0</b><span class="up">All platforms</span></div>
+          <div class="stat-card"><small>Active passes</small><b id="s-passes">0</b><span class="up" id="s-active-users">0 users</span></div>
+          <div class="stat-card"><small>Pending verification</small><b id="s-review" style="color:var(--gold)">0</b><span class="up">UTR / UPI</span></div>
+        </div>
+        <div class="grid-2" style="grid-template-columns:1.4fr .6fr">
+          <div class="panel pad">
+            <div class="row between" style="margin-bottom:10px"><b style="font-size:14px">Revenue · last 14 days</b><span class="small muted" id="s-total-revenue"></span></div>
+            <div class="chart" id="chart"></div>
+            <div style="height:26px"></div>
+          </div>
+          <div class="panel pad">
+            <b style="font-size:14px">Platform health</b>
+            <div class="stack" style="margin-top:14px;font-size:13px">
+              <div class="row between"><span class="muted">Total users</span><b id="s-users">0</b></div>
+              <div class="row between"><span class="muted">New (7d)</span><b id="s-new">0</b></div>
+              <div class="row between"><span class="muted">Blocked</span><b id="s-blocked">0</b></div>
+              <div class="row between"><span class="muted">Paid orders</span><b id="s-paid-orders">0</b></div>
+              <div class="row between"><span class="muted">Referrals credited</span><b id="s-refs">0</b></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="section-title" style="font-size:19px;margin:26px 0 12px">Latest orders</h2>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>User</th><th>Platform</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="dash-orders"></tbody></table></div>
+      </div>
+
+      <!-- orders -->
+      <div class="view hidden" id="view-orders">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Payments</div><h1 class="section-title">Orders</h1></div>
+          <div class="row" style="gap:6px" id="order-filters">
+            <button class="chip active" data-status="">All</button>
+            <button class="chip" data-status="pending_review">Verifying</button>
+            <button class="chip" data-status="pending">Pending</button>
+            <button class="chip" data-status="paid">Paid</button>
+            <button class="chip" data-status="rejected">Rejected</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>User</th><th>Platform</th><th>Pass</th><th>Amount</th><th>Method</th><th>UTR / Ref</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+      </div>
+
+      <!-- users -->
+      <div class="view hidden" id="view-users">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Customers</div><h1 class="section-title">Users</h1></div>
+          <div class="inline-field" style="max-width:340px;width:100%">
+            <input class="input" id="user-search" placeholder="Search name, phone, code…" />
+            <button class="btn btn-ghost btn-sm" id="user-search-btn">Search</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>User</th><th>Phone</th><th>Passes</th><th>Spent</th><th>Referral</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-body"></tbody></table></div>
+      </div>
+
+      <!-- plans -->
+      <div class="view hidden" id="view-plans">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Catalog</div><h1 class="section-title">Plans</h1></div>
+          <button class="btn btn-primary btn-sm" id="add-plan-btn">+ New plan</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Platform</th><th>Days</th><th>Label</th><th>Price</th><th>MRP</th><th>Badge</th><th>Active</th><th></th></tr></thead><tbody id="plans-body"></tbody></table></div>
+      </div>
+
+      <!-- coupons -->
+      <div class="view hidden" id="view-coupons">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Marketing</div><h1 class="section-title">Coupons</h1></div>
+        </div>
+        <div class="panel pad" style="margin-bottom:18px">
+          <form class="row wrap-flex" id="coupon-form" style="gap:10px;align-items:flex-end">
+            <div class="field" style="min-width:150px"><label>Code</label><input class="input" id="c-code" placeholder="ZUPICK20" style="text-transform:uppercase" /></div>
+            <div class="field" style="min-width:110px"><label>Type</label><select id="c-kind"><option value="percent">Percent %</option><option value="flat">Flat ₹</option></select></div>
+            <div class="field" style="min-width:90px"><label>Value</label><input class="input" id="c-value" type="number" min="1" placeholder="10" /></div>
+            <div class="field" style="min-width:110px"><label>Max uses (0=∞)</label><input class="input" id="c-max" type="number" min="0" placeholder="0" /></div>
+            <div class="field" style="min-width:150px"><label>Expiry (optional)</label><input class="input" id="c-expiry" type="date" /></div>
+            <button class="btn btn-primary btn-sm" type="submit">Save coupon</button>
+          </form>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Uses</th><th>Expiry</th><th>Active</th><th></th></tr></thead><tbody id="coupons-body"></tbody></table></div>
+      </div>
+
+      <!-- support -->
+      <div class="view hidden" id="view-support">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Help desk</div><h1 class="section-title">Support inbox</h1></div>
+          <button class="btn btn-ghost btn-sm" id="support-refresh">Refresh</button>
+        </div>
+        <div class="grid-2" style="grid-template-columns:.75fr 1.25fr">
+          <div class="panel" style="overflow:hidden">
+            <div id="thread-list" style="max-height:560px;overflow:auto"></div>
+          </div>
+          <div class="panel pad">
+            <div id="thread-head" class="row between" style="margin-bottom:12px"><b>Select a conversation</b></div>
+            <div class="chat" id="chat-box"></div>
+            <div class="divider"></div>
+            <div class="inline-field">
+              <input class="input" id="reply-input" placeholder="Type a reply…" disabled />
+              <button class="btn btn-primary btn-sm" id="reply-btn" disabled>Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- settings -->
+      <div class="view hidden" id="view-settings">
+        <div class="row between wrap-flex" style="margin-bottom:18px">
+          <div><div class="eyebrow">Configuration</div><h1 class="section-title">Settings</h1></div>
+          <button class="btn btn-ghost btn-sm" id="settings-refresh">Reload</button>
+        </div>
+        <div class="grid-2">
+          <div class="panel pad-lg">
+            <h3 style="font-size:16px;margin-bottom:14px">UPI details</h3>
+            <div class="stack">
+              <div class="field"><label>UPI ID</label><input class="input" id="set-upi-id" placeholder="zupick@ybl" /></div>
+              <div class="field"><label>Payee name</label><input class="input" id="set-upi-name" /></div>
+              <button class="btn btn-ghost" data-save-key="upi">Save UPI</button>
+            </div>
+            <hr class="divider" />
+            <h3 style="font-size:16px;margin-bottom:14px">App release</h3>
+            <div class="stack">
+              <div class="field"><label>Latest version</label><input class="input" id="set-app-version" /></div>
+              <div class="field"><label>APK / download URL</label><input class="input" id="set-app-apk" placeholder="https://…/zupick.apk" /></div>
+              <div class="field"><label>What's new</label><textarea id="set-app-whatsnew"></textarea></div>
+              <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="set-app-force" /> Force update</label>
+              <button class="btn btn-ghost" data-save-key="app">Save app info</button>
+            </div>
+          </div>
+          <div class="panel pad-lg">
+            <h3 style="font-size:16px;margin-bottom:14px">Support contacts</h3>
+            <div class="stack">
+              <div class="field"><label>Telegram link</label><input class="input" id="set-sup-telegram" /></div>
+              <div class="field"><label>Email</label><input class="input" id="set-sup-email" /></div>
+              <div class="field"><label>WhatsApp</label><input class="input" id="set-sup-whatsapp" /></div>
+              <button class="btn btn-ghost" data-save-key="support">Save contacts</button>
+            </div>
+            <hr class="divider" />
+            <h3 style="font-size:16px;margin-bottom:14px">Announcement &amp; referral</h3>
+            <div class="stack">
+              <div class="field"><label>Homepage / app announcement</label><input class="input" id="set-announcement" placeholder="Leave empty to hide" /></div>
+              <div class="field"><label>Referral bonus (₹)</label><input class="input" id="set-referral" type="number" min="0" /></div>
+              <button class="btn btn-ghost" data-save-key="misc">Save</button>
+            </div>
+            <p class="hint" style="margin-top:14px">Demo credentials and Razorpay keys live in railway environment variables, not here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

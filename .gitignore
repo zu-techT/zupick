@@ -1,3 +1,4 @@
+# Flutter / Dart
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -5,6 +6,11 @@
 .pub-cache/
 .pub/
 build/
+*.iml
+.idea/
+.vscode/
+
+# Android
 android/.gradle/
 android/captures/
 android/gradlew
@@ -13,6 +19,23 @@ android/local.properties
 android/app/debug/
 android/app/profile/
 android/app/release/
-*.iml
-.idea/
-.vscode/
+*.jks
+*.keystore
+
+# Backend
+backend/node_modules/
+backend/.env
+backend/*.log
+node_modules/
+
+# Local database / logs / OS junk
+pgdata/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+
+# Editor
+*.swp
+*.swo

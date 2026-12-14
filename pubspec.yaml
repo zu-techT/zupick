@@ -1,7 +1,7 @@
 name: zupick
-description: Auto-accept order assistant for Porter (swipe) and Rapido (tap) with smart filters.
+description: zupick — smart auto-accept assistant for Rapido, Uber and Porter captains.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.2.0+12
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -10,7 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
+  http: ^1.2.2
   shared_preferences: ^2.2.3
+  url_launcher: ^6.2.6
 
 dev_dependencies:
   flutter_test:

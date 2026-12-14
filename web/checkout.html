@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout · zupick</title>
+<meta name="theme-color" content="#040a07" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="zupick" /><span>zupick</span></a>
+    <div class="top-links">
+      <a href="/account" class="hide-sm">My account</a>
+      <a href="/help">Help</a>
+      <span class="badge green"><span class="dot"></span> Secure checkout</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap" style="max-width:920px">
+    <a class="link small" href="/account" style="display:inline-flex;gap:6px;align-items:center;margin-bottom:16px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+      Back to account
+    </a>
+
+    <div id="state-loading" class="panel pad-lg center">
+      <div class="muted">Loading your order…</div>
+    </div>
+
+    <div id="state-error" class="panel pad-lg center hidden">
+      <div style="font-size:42px;margin-bottom:8px">⚠️</div>
+      <h2 class="section-title">Order not found</h2>
+      <p class="sub" id="error-text">This order link is invalid or expired.</p>
+      <a class="btn btn-primary" href="/account" style="margin-top:18px">Go to my account</a>
+    </div>
+
+    <div id="state-pay" class="grid-2 hidden">
+      <section class="panel pad-lg">
+        <div class="eyebrow">Payment</div>
+        <h1 class="section-title" id="pay-title" style="margin-top:10px">Complete your payment</h1>
+        <p class="sub" id="pay-sub">Scan the QR with any UPI app, or pay securely online.</p>
+
+        <div id="method-wrap">
+          <div id="method-upi">
+            <div class="qr-box" id="qr-box">
+              <div style="aspect-ratio:1;display:grid;place-items:center;color:#333;font-size:12px">QR loading…</div>
+            </div>
+            <div class="upi-id">
+              <span id="upi-id-text">zupick@ybl</span>
+              <button class="btn btn-ghost btn-sm" id="copy-upi" type="button" style="padding:4px 9px">Copy</button>
+            </div>
+            <a class="btn btn-ghost btn-block" id="open-upi" style="margin-top:10px" href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Open UPI app
+            </a>
+
+            <div class="divider"></div>
+            <div class="field">
+              <label for="utr">Paid already? Enter UTR / reference number</label>
+              <div class="inline-field">
+                <input class="input" id="utr" placeholder="12 digit UPI reference" maxlength="24" />
+                <button class="btn btn-primary" id="submit-utr" type="button">Submit</button>
+              </div>
+              <span class="hint">Found in your UPI app's payment details. Verification usually takes under 10 minutes.</span>
+            </div>
+          </div>
+
+          <div id="razorpay-wrap" class="hidden" style="margin-top:14px">
+            <button class="btn btn-gold btn-block" id="pay-razorpay" type="button">
+              Pay securely with Razorpay
+            </button>
+            <p class="hint center" style="margin-top:8px">UPI · Cards · Netbanking · Wallets</p>
+          </div>
+
+          <div id="mock-wrap" class="hidden" style="margin-top:14px">
+            <div class="badge gold" style="margin-bottom:8px">Demo mode</div>
+            <button class="btn btn-ghost btn-block" id="mock-pay" type="button">Simulate successful payment</button>
+            <p class="hint" style="margin-top:8px">Razorpay keys are not configured on this server, so this button activates the pass for testing.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel pad-lg">
+        <div class="eyebrow">Order summary</div>
+        <div id="summary-platform" class="row" style="margin:14px 0 18px;gap:12px"></div>
+        <div class="summary-row"><span>Base price</span><span id="sum-base">—</span></div>
+        <div class="summary-row"><span>Coupon discount</span><span id="sum-discount">—</span></div>
+        <div class="summary-row"><span>Payment method</span><span id="sum-method">UPI</span></div>
+        <div class="summary-row total"><span>Amount payable</span><span id="sum-total">—</span></div>
+        <div class="divider"></div>
+        <div class="row small muted" style="gap:8px"><span class="badge green">✓</span> Instant activation after payment</div>
+        <div class="row small muted" style="gap:8px;margin-top:8px"><span class="badge green">✓</span> Pass visible in app &amp; web account</div>
+        <div class="row small muted" style="gap:8px;margin-top:8px"><span class="badge green">✓</span> Support on Telegram &amp; chat</div>
+        <div class="divider"></div>
+        <p class="hint">Order <span class="mono" id="order-id-label">—</span></p>
+      </aside>
+    </div>
+
+    <div id="state-review" class="panel pad-lg center hidden">
+      <div style="font-size:44px;margin-bottom:6px">⏳</div>
+      <h2 class="section-title">Payment submitted for verification</h2>
+      <p class="sub">We received UTR <b id="review-utr">—</b>. Your pass activates automatically once our team verifies it, usually within 10 minutes. Keep this page open.</p>
+      <div class="row" style="justify-content:center;margin-top:18px;gap:10px">
+        <button class="btn btn-ghost" id="refresh-review" type="button">Check status</button>
+        <a class="btn btn-primary" href="/account">My account</a>
+      </div>
+    </div>
+
+    <div id="state-success" class="panel pad-lg hidden">
+      <div class="success-screen">
+        <div class="success-ring">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#04200f" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg>
+        </div>
+        <div class="eyebrow">Payment successful</div>
+        <h2 class="section-title" style="margin-top:8px">Your pass is active 🎉</h2>
+        <p class="sub" id="success-sub">Rapido pass activated. Open zupick and switch on Auto Accept.</p>
+        <div class="row" style="justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="/account">View my passes</a>
+          <a class="btn btn-ghost" href="/help">Need help?</a>
+        </div>
+        <div class="divider" style="max-width:420px;margin:26px auto"></div>
+        <div class="row center" style="justify-content:center;gap:8px">
+          <span class="badge"><span class="dot" style="background:var(--green)"></span> <span id="success-timer">—</span></span>
+        </div>
+        <p class="hint" style="margin-top:14px">Pass is also visible inside the zupick app → Subscription.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/checkout.js"></script>
+</body>
+</html>
