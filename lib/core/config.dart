@@ -4,7 +4,7 @@ class AppConfig {
   /// flutter build apk --dart-define=API_BASE_URL=https://your-service.up.railway.app/api/v1
   static const apiBase = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://zupick.up.railway.app/api/v1',
+    defaultValue: 'https://zupick-production.up.railway.app/api/v1',
   );
   static const brand = 'zupick';
   static const version = '1.2.0';

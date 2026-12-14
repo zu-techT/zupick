@@ -214,7 +214,9 @@ const DEFAULT_SETTINGS = {
   },
   app: {
     version: process.env.APP_VERSION || '1.2.0',
-    apkUrl: process.env.APK_URL || '',
+    apkUrl:
+      process.env.APK_URL ||
+      'https://github.com/zu-techT/zupick/releases/download/v1.2.0/app-release.apk',
     forceUpdate: false,
     whatsNew: 'New premium UI, language support and faster auto-accept.',
   },
