@@ -85,7 +85,7 @@ Public. Everything the apps need to render before login:
   "plans": [{ "platform": "rapido", "code": "rp_7d", "days": 7, "label": "Weekly Pass", "price": 149, "mrp": 199, "badge": "Save ₹50" }],
   "upi": { "id": "zupick@ybl", "name": "ZUPICK" },
   "support": { "telegram": "https://t.me/zupick_official", "email": "support@zupick.app", "whatsapp": "" },
-  "app": { "version": "1.2.0", "apkUrl": "https://…/zupick.apk", "whatsNew": "…", "forceUpdate": false },
+  "app": { "version": "1.3.0", "apkUrl": "https://…/zupick.apk", "whatsNew": "…", "forceUpdate": false },
   "announcement": null,
   "payments": { "mode": "razorpay", "razorpayKeyId": "rzp_test_…" },
   "serverTime": "2026-12-14T09:00:00.000Z"

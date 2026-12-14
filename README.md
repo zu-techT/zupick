@@ -2,7 +2,7 @@
 
 **Auto-accept smarter. Earn more per shift.**
 
-**Live** — site <https://zupick-production.up.railway.app> · admin <https://zupick-production.up.railway.app/admin> · APK [v1.2.0](https://github.com/zu-techT/zupick/releases/download/v1.2.0/app-release.apk)
+**Live** — site <https://zupick-production.up.railway.app> · admin <https://zupick-production.up.railway.app/admin> · APK [v1.3.0](https://github.com/zu-techT/zupick/releases/download/v1.3.0/app-release.apk)
 
 zupick is a full ride-hailing assistant product for Indian driver-partners. It watches incoming ride offers on **Rapido, Uber and Porter**, checks them against your own fare / pickup / area rules, and taps **Accept** (or rejects out-of-range rides) while you focus on riding.
 
