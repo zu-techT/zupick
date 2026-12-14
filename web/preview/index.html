@@ -51,6 +51,28 @@
   .intro p{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0}
 
   /* ---------- concept grid ---------- */
+
+  /* ---------- logo lab ---------- */
+  .logo-lab{margin:0 0 64px}
+  .logo-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+  .logo-kicker i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  .logo-lab h2{font-size:clamp(26px,3.8vw,38px);letter-spacing:-.045em;margin:0 0 10px;font-weight:800;line-height:1.05}
+  .logo-lab > p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 0 26px;max-width:640px}
+  .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .logo-card{border:1px solid var(--line);border-radius:22px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));display:flex;flex-direction:column;gap:13px;min-width:0}
+  .logo-stage{height:132px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.065),rgba(255,255,255,.012) 70%);border:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden}
+  .logo-stage::after{content:"";position:absolute;inset:auto 18% -40% 18%;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.05),transparent);pointer-events:none}
+  .lg-main{width:92px;height:92px;display:block;position:relative;z-index:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+  .logo-title{display:flex;align-items:baseline;gap:7px;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .logo-title span{font-family:"Instrument Serif",serif;color:var(--gold);font-size:13px;font-weight:400}
+  .logo-card p{margin:0;font-size:11px;line-height:1.55;color:var(--muted);min-height:34px}
+  .logo-lockup{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:11px;border-top:1px solid rgba(255,255,255,.06)}
+  .logo-lockup b{font-size:15px;letter-spacing:-.04em;font-weight:800}
+  .pal{display:flex;gap:4px}
+  .pal i{width:7px;height:7px;border-radius:2px;display:block;opacity:.9}
+  @media (max-width:920px){ .logo-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .logo-grid{grid-template-columns:1fr} }
+
   .concepts{display:grid;grid-template-columns:1fr 1fr;gap:52px 40px;align-items:start}
   .concept{display:flex;flex-direction:column;align-items:center;gap:22px;min-width:0}
   .concept-head{width:100%;max-width:404px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 4px}
@@ -478,6 +500,99 @@
     <h1>Paanch directions. <span>Ek chunein.</span></h1>
     <p>Same features, same flows — sirf visual language alag. Paanchon mockups live HTML/CSS hain (images nahi), taaki aap exactly feel dekh sakein. Jo pasand aaye — ya do ka mix — batayein, main poore app ko usi direction me redesign karunga.</p>
   </section>
+
+  <section class="logo-lab">
+    <div class="logo-kicker"><i></i> App icon · logo directions</div>
+    <h2>Naya zupick mark.</h2>
+    <p>Chaar logo ideas — har ek alag personality. Jo pasand aaye batayein, main use app icon, splash aur website favicon sab jagah laga dunga.</p>
+    <div class="logo-grid">
+
+      <article class="logo-card">
+        <div class="logo-stage">
+          <svg class="lg-main" viewBox="0 0 96 96" role="img" aria-label="Orbit Z logo">
+            <defs>
+              <radialGradient id="lg1bg" cx="32%" cy="18%" r="90%">
+                <stop stop-color="#1a2432"/><stop offset="1" stop-color="#070a10"/>
+              </radialGradient>
+              <linearGradient id="lg1arc" x1="14" y1="12" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#67e8f9"/><stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="96" height="96" rx="28" fill="url(#lg1bg)"/>
+            <circle cx="48" cy="48" r="31.5" fill="none" stroke="url(#lg1arc)" stroke-opacity=".28" stroke-width="1.6"/>
+            <circle cx="48" cy="48" r="31.5" fill="none" stroke="url(#lg1arc)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="64 134" transform="rotate(-58 48 48)"/>
+            <path d="M34 34h28L34 62h28" fill="none" stroke="#f5f8fc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="64.7" cy="21.3" r="4" fill="#67e8f9"/>
+          </svg>
+        </div>
+        <div class="logo-title">Orbit Z <span>01</span></div>
+        <p>Orbit UI ka saathi: Z ke chaaro taraf ek ghoomta arc aur ek signal dot. Futuristic, tech-forward.</p>
+        <div class="logo-lockup"><b>zupick</b><span class="pal"><i style="background:#67e8f9"></i><i style="background:#818cf8"></i><i style="background:#f5f8fc"></i></span></div>
+      </article>
+
+      <article class="logo-card">
+        <div class="logo-stage">
+          <svg class="lg-main" viewBox="0 0 96 96" role="img" aria-label="Pin Z logo">
+            <defs>
+              <linearGradient id="lg2g" x1="22" y1="14" x2="74" y2="82" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C8FF74"/><stop offset="1" stop-color="#12C46C"/>
+              </linearGradient>
+              <radialGradient id="lg2bg" cx="30%" cy="15%" r="95%">
+                <stop stop-color="#102318"/><stop offset="1" stop-color="#050d09"/>
+              </radialGradient>
+            </defs>
+            <rect width="96" height="96" rx="28" fill="url(#lg2bg)"/>
+            <path d="M48 13c-14.9 0-27 12.1-27 27 0 19 27 43 27 43s27-24 27-43c0-14.9-12.1-27-27-27Z" fill="url(#lg2g)"/>
+            <path d="M38 32h20L38 50h20" fill="none" stroke="#04150c" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-title">Pin Z <span>02</span></div>
+        <p>Location pin ke andar Z — ride app ke liye seedha message: "yahan se pickup".</p>
+        <div class="logo-lockup"><b>zupick</b><span class="pal"><i style="background:#C8FF74"></i><i style="background:#12C46C"></i><i style="background:#04150c"></i></span></div>
+      </article>
+
+      <article class="logo-card">
+        <div class="logo-stage">
+          <svg class="lg-main" viewBox="0 0 96 96" role="img" aria-label="Accept Z logo">
+            <defs>
+              <linearGradient id="lg3g" x1="10" y1="6" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D6FF8A"/><stop offset=".55" stop-color="#7CF59F"/><stop offset="1" stop-color="#19E07A"/>
+              </linearGradient>
+            </defs>
+            <rect width="96" height="96" rx="28" fill="url(#lg3g)"/>
+            <path d="M33 32h30L33 60h30" fill="none" stroke="#04170d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="70" cy="70" r="14" fill="#04170d"/>
+            <path d="M63.8 70.2l4.2 4.3 8.2-9.6" fill="none" stroke="#B8FF5C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-title">Accept Z <span>03</span></div>
+        <p>Z ka end ek checkmark me: auto-accept ka core action. Sabse pehchana jaane wala aur bold.</p>
+        <div class="logo-lockup"><b>zupick</b><span class="pal"><i style="background:#D6FF8A"></i><i style="background:#19E07A"></i><i style="background:#04170d"></i></span></div>
+      </article>
+
+      <article class="logo-card">
+        <div class="logo-stage">
+          <svg class="lg-main" viewBox="0 0 96 96" role="img" aria-label="Capsule Z logo">
+            <defs>
+              <linearGradient id="lg4g" x1="6" y1="27" x2="90" y2="69" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D9FF90"/><stop offset="1" stop-color="#8CF5A6"/>
+              </linearGradient>
+            </defs>
+            <rect width="96" height="96" rx="28" fill="#0b0f0c"/>
+            <rect x="6" y="27" width="84" height="42" rx="21" fill="url(#lg4g)"/>
+            <text x="45" y="57.5" text-anchor="middle" font-family="Manrope, sans-serif" font-size="29" font-weight="800" fill="#06170d">z</text>
+            <path d="M64 39h9M60 48h13M64 57h9" stroke="#06170d" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+        <div class="logo-title">Speed Capsule <span>04</span></div>
+        <p>Wordmark-style capsule: z plus speed lines. Rapido-jaisa familiar, par apna.</p>
+        <div class="logo-lockup"><b>zupick</b><span class="pal"><i style="background:#D9FF90"></i><i style="background:#8CF5A6"></i><i style="background:#0b0f0c"></i></span></div>
+      </article>
+
+    </div>
+  </section>
+
+
 
   <div class="concepts">
 
