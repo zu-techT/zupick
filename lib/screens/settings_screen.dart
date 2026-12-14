@@ -18,7 +18,8 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
+class _SettingsScreenState extends State<SettingsScreen>
+    with WidgetsBindingObserver {
   bool serviceEnabled = false;
 
   @override
@@ -41,7 +42,8 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
   Future<void> _checkService() async {
     final enabled = await NativeBridge.isServiceEnabled();
-    if (mounted && enabled != serviceEnabled) setState(() => serviceEnabled = enabled);
+    if (mounted && enabled != serviceEnabled)
+      setState(() => serviceEnabled = enabled);
   }
 
   Future<void> _open(String url) async {
@@ -57,16 +59,25 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   void _editProfile() {
     final app = AppState.instance;
     final nameCtrl = TextEditingController(text: app.account?.user.name ?? '');
-    final emailCtrl = TextEditingController(text: app.account?.user.email ?? '');
+    final emailCtrl = TextEditingController(
+      text: app.account?.user.email ?? '',
+    );
     var saving = false;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) => Padding(
-          padding: EdgeInsets.fromLTRB(22, 16, 22, MediaQuery.of(ctx).viewInsets.bottom + 26),
+          padding: EdgeInsets.fromLTRB(
+            22,
+            16,
+            22,
+            MediaQuery.of(ctx).viewInsets.bottom + 26,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,22 +86,36 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 child: Container(
                   width: 44,
                   height: 4,
-                  decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
+                  decoration: BoxDecoration(
+                    color: Colors.white24,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
               ),
               const SizedBox(height: 18),
-              const Text('Edit profile', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+              const Text(
+                'Edit profile',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              ),
               const SizedBox(height: 14),
-              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Full name')),
+              TextField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(labelText: 'Full name'),
+              ),
               const SizedBox(height: 12),
               TextField(
                 controller: emailCtrl,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'Email (optional)'),
+                decoration: const InputDecoration(
+                  labelText: 'Email (optional)',
+                ),
               ),
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 13,
+                  vertical: 11,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.04),
                   borderRadius: BorderRadius.circular(12),
@@ -98,12 +123,24 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.phone_android_rounded, size: 16, color: Z.muted),
+                    const Icon(
+                      Icons.phone_android_rounded,
+                      size: 16,
+                      color: Z.muted,
+                    ),
                     const SizedBox(width: 9),
-                    Text(app.account?.user.phone ?? '',
-                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                    Text(
+                      app.account?.user.phone ?? '',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
                     const Spacer(),
-                    const Text('Mobile cannot be changed', style: TextStyle(color: Z.muted, fontSize: 9.5)),
+                    const Text(
+                      'Mobile cannot be changed',
+                      style: TextStyle(color: Z.muted, fontSize: 9.5),
+                    ),
                   ],
                 ),
               ),
@@ -144,7 +181,9 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     showModalBottomSheet(
       context: context,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
@@ -154,12 +193,17 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             children: [
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Text('App language', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                child: Text(
+                  'App language',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
               ),
               const SizedBox(height: 10),
               for (final lang in languages)
                 ListTile(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(13),
+                  ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                   leading: Container(
                     width: 36,
@@ -169,13 +213,32 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                       borderRadius: BorderRadius.circular(10),
                     ),
                     alignment: Alignment.center,
-                    child: Text(lang.code.toUpperCase(),
-                        style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: Z.muted)),
+                    child: Text(
+                      lang.code.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w900,
+                        color: Z.muted,
+                      ),
+                    ),
                   ),
-                  title: Text(lang.native, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                  subtitle: Text(lang.english, style: const TextStyle(fontSize: 10.5, color: Z.muted)),
+                  title: Text(
+                    lang.native,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
+                  subtitle: Text(
+                    lang.english,
+                    style: const TextStyle(fontSize: 10.5, color: Z.muted),
+                  ),
                   trailing: AppState.instance.language == lang.code
-                      ? const Icon(Icons.check_circle_rounded, color: Z.green, size: 20)
+                      ? const Icon(
+                          Icons.check_circle_rounded,
+                          color: Z.green,
+                          size: 20,
+                        )
                       : null,
                   onTap: () async {
                     await AppState.instance.setLanguage(lang.code);
@@ -196,11 +259,19 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
         backgroundColor: Z.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text('Log out?', style: TextStyle(fontSize: 17)),
-        content: const Text('Auto Accept will stop until you log in again. Your pass stays active.',
-            style: TextStyle(color: Z.muted, fontSize: 13, height: 1.5)),
+        content: const Text(
+          'Auto Accept will stop until you log in again. Your pass stays active.',
+          style: TextStyle(color: Z.muted, fontSize: 13, height: 1.5),
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel', style: TextStyle(color: Z.muted))),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Log out', style: TextStyle(color: Z.danger))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel', style: TextStyle(color: Z.muted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Log out', style: TextStyle(color: Z.danger)),
+          ),
         ],
       ),
     );
@@ -229,9 +300,13 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
         final name = account?.user.name ?? 'Captain';
         final activePasses = account?.activePasses ?? 0;
         final languageName = languages
-            .firstWhere((l) => l.code == app.language, orElse: () => languages.first)
+            .firstWhere(
+              (l) => l.code == app.language,
+              orElse: () => languages.first,
+            )
             .native;
-        final updateAvailable = config != null &&
+        final updateAvailable =
+            config != null &&
             config.apkUrl.isNotEmpty &&
             config.appVersion.isNotEmpty &&
             config.appVersion != AppConfig.version;
@@ -241,11 +316,24 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
           child: ListView(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 150),
             children: [
-              const Text('PREFERENCES',
-                  style: TextStyle(fontSize: 9.5, letterSpacing: 1.6, color: Z.muted, fontWeight: FontWeight.w700)),
+              const Text(
+                'PREFERENCES',
+                style: TextStyle(
+                  fontSize: 9.5,
+                  letterSpacing: 1.6,
+                  color: Z.muted,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 3),
-              const Text('Settings',
-                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
+              const Text(
+                'Settings',
+                style: TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.6,
+                ),
+              ),
               const SizedBox(height: 16),
               GlassCard(
                 padding: const EdgeInsets.all(15),
@@ -255,12 +343,18 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                     Container(
                       width: 52,
                       height: 52,
-                      decoration: const BoxDecoration(gradient: Z.brandGradient, shape: BoxShape.circle),
+                      decoration: const BoxDecoration(
+                        gradient: Z.brandGradient,
+                        shape: BoxShape.circle,
+                      ),
                       alignment: Alignment.center,
                       child: Text(
                         name.isEmpty ? 'Z' : name[0].toUpperCase(),
                         style: const TextStyle(
-                            color: Color(0xFF04200F), fontWeight: FontWeight.w900, fontSize: 21),
+                          color: Color(0xFF04200F),
+                          fontWeight: FontWeight.w900,
+                          fontSize: 21,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 13),
@@ -268,11 +362,20 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             '${account?.user.phone ?? ''}  ·  ${account?.user.referralCode ?? ''}',
-                            style: const TextStyle(color: Z.muted, fontSize: 11),
+                            style: const TextStyle(
+                              color: Z.muted,
+                              fontSize: 11,
+                            ),
                           ),
                         ],
                       ),
@@ -280,9 +383,19 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        ZPill(label: '$activePasses PASS', color: activePasses > 0 ? Z.green : Z.muted),
+                        ZPill(
+                          label: '$activePasses PASS',
+                          color: activePasses > 0 ? Z.green : Z.muted,
+                        ),
                         const SizedBox(height: 4),
-                        const Text('Edit', style: TextStyle(color: Z.green, fontSize: 10, fontWeight: FontWeight.w700)),
+                        const Text(
+                          'Edit',
+                          style: TextStyle(
+                            color: Z.green,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -295,14 +408,23 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                   borderColor: Z.gold.withOpacity(0.35),
                   child: Row(
                     children: [
-                      const Icon(Icons.system_update_rounded, color: Z.gold, size: 22),
+                      const Icon(
+                        Icons.system_update_rounded,
+                        color: Z.gold,
+                        size: 22,
+                      ),
                       const SizedBox(width: 11),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Update available · v${config.appVersion}',
-                                style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
+                            Text(
+                              'Update available · v${config.appVersion}',
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                             const SizedBox(height: 2),
                             Text(
                               config.whatsNew.isEmpty
@@ -310,7 +432,10 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                                   : config.whatsNew,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: Z.muted, fontSize: 10.5),
+                              style: const TextStyle(
+                                color: Z.muted,
+                                fontSize: 10.5,
+                              ),
                             ),
                           ],
                         ),
@@ -326,36 +451,54 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 ),
               ],
               const SizedBox(height: 20),
-              const SectionHeading(title: 'Auto accept setup', subtitle: 'Permissions needed to tap Accept for you'),
+              const SectionHeading(
+                title: 'Auto accept setup',
+                subtitle: 'Permissions needed to tap Accept for you',
+              ),
               const SizedBox(height: 10),
               GlassCard(
                 padding: const EdgeInsets.all(14),
-                borderColor: serviceEnabled ? Z.green.withOpacity(0.3) : Z.gold.withOpacity(0.3),
+                borderColor: serviceEnabled
+                    ? Z.green.withOpacity(0.3)
+                    : Z.gold.withOpacity(0.3),
                 child: Row(
                   children: [
                     Container(
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: (serviceEnabled ? Z.green : Z.gold).withOpacity(0.12),
+                        color: (serviceEnabled ? Z.green : Z.gold).withOpacity(
+                          0.12,
+                        ),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(Icons.accessibility_new_rounded,
-                          color: serviceEnabled ? Z.green : Z.gold, size: 19),
+                      child: Icon(
+                        Icons.accessibility_new_rounded,
+                        color: serviceEnabled ? Z.green : Z.gold,
+                        size: 19,
+                      ),
                     ),
                     const SizedBox(width: 11),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Accessibility service',
-                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                          const Text(
+                            'Accessibility service',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                           Text(
                             serviceEnabled
                                 ? 'ON · zupick can read ride offers'
                                 : 'OFF · auto accept cannot work',
                             style: TextStyle(
-                                color: serviceEnabled ? Z.green : Z.gold, fontSize: 10.5, height: 1.4),
+                              color: serviceEnabled ? Z.green : Z.gold,
+                              fontSize: 10.5,
+                              height: 1.4,
+                            ),
                           ),
                         ],
                       ),
@@ -363,7 +506,9 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                     ZButton(
                       label: serviceEnabled ? 'Manage' : 'Enable',
                       small: true,
-                      kind: serviceEnabled ? ZButtonKind.ghost : ZButtonKind.primary,
+                      kind: serviceEnabled
+                          ? ZButtonKind.ghost
+                          : ZButtonKind.primary,
                       onPressed: () async {
                         await NativeBridge.openAccessibilitySettings();
                       },
@@ -391,15 +536,25 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 Icons.translate_rounded,
                 'Language',
                 languageName,
-                trailing: const Icon(Icons.chevron_right_rounded, color: Z.muted, size: 18),
+                trailing: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Z.muted,
+                  size: 18,
+                ),
                 onTap: _pickLanguage,
               ),
               _tile(
                 Icons.support_agent_rounded,
                 'Smart Help',
                 'Chat with the zupick assistant',
-                trailing: const Icon(Icons.chevron_right_rounded, color: Z.muted, size: 18),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
+                trailing: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Z.muted,
+                  size: 18,
+                ),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
               ),
               const SizedBox(height: 20),
               const SectionHeading(title: 'Support & legal'),
@@ -408,13 +563,17 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 Icons.telegram_rounded,
                 'Telegram channel',
                 'Updates, tips and community',
-                onTap: () => _open(config?.supportTelegram ?? AppConfig.telegramFallback),
+                onTap: () => _open(
+                  config?.supportTelegram ?? AppConfig.telegramFallback,
+                ),
               ),
               _tile(
                 Icons.mail_outline_rounded,
                 'Email support',
                 config?.supportEmail ?? 'support@zupick.app',
-                onTap: () => _open('mailto:${config?.supportEmail ?? 'support@zupick.app'}'),
+                onTap: () => _open(
+                  'mailto:${config?.supportEmail ?? 'support@zupick.app'}',
+                ),
               ),
               _tile(
                 Icons.language_rounded,
@@ -483,7 +642,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GlassCard(
-        padding: 0,
+        padding: EdgeInsets.zero,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -495,16 +654,29 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 1),
-                    Text(subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Z.muted, fontSize: 10.5)),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Z.muted, fontSize: 10.5),
+                    ),
                   ],
                 ),
               ),
-              trailing ?? const Icon(Icons.chevron_right_rounded, color: Z.muted, size: 18),
+              trailing ??
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Z.muted,
+                    size: 18,
+                  ),
             ],
           ),
         ),

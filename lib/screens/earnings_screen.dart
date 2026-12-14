@@ -46,7 +46,6 @@ class _EarningsScreenState extends State<EarningsScreen> {
 
   String get _shareText {
     final code = data?.referralCode ?? '';
-    final bonus = data?.referralBonus ?? 25;
     return 'Bhai, zupick try kar — Rapido, Uber aur Porter ke rides auto-accept ho jaate hain. '
         'Mera referral code $code use karo, tumhe bhi help milegi. Pass ₹20 se shuru. '
         'https://zupick.up.railway.app';
@@ -57,14 +56,15 @@ class _EarningsScreenState extends State<EarningsScreen> {
     final url = channel == 'whatsapp'
         ? 'https://wa.me/?text=$text'
         : channel == 'sms'
-            ? 'sms:?&body=$text'
-            : 'https://t.me/share/url?url=${Uri.encodeComponent('https://zupick.up.railway.app')}&text=$text';
+        ? 'sms:?&body=$text'
+        : 'https://t.me/share/url?url=${Uri.encodeComponent('https://zupick.up.railway.app')}&text=$text';
     final uri = Uri.tryParse(url);
     if (uri == null) return;
     try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {
-      if (mounted) showToast(context, 'Could not open the sharing app', error: true);
+      if (mounted)
+        showToast(context, 'Could not open the sharing app', error: true);
     }
   }
 
@@ -93,12 +93,24 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: const [
-                      Text('REFERRAL WALLET',
-                          style: TextStyle(
-                              fontSize: 9.5, letterSpacing: 1.6, color: Z.muted, fontWeight: FontWeight.w700)),
+                      Text(
+                        'REFERRAL WALLET',
+                        style: TextStyle(
+                          fontSize: 9.5,
+                          letterSpacing: 1.6,
+                          color: Z.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       SizedBox(height: 3),
-                      Text('My Earning',
-                          style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
+                      Text(
+                        'My Earning',
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.6,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -142,23 +154,35 @@ class _EarningsScreenState extends State<EarningsScreen> {
                             gradient: Z.goldGradient,
                             borderRadius: BorderRadius.circular(11),
                           ),
-                          child: const Icon(Icons.account_balance_wallet_rounded,
-                              color: Color(0xFF2A1C00), size: 20),
+                          child: const Icon(
+                            Icons.account_balance_wallet_rounded,
+                            color: Color(0xFF2A1C00),
+                            size: 20,
+                          ),
                         ),
                         const SizedBox(width: 11),
                         const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Total earned',
-                                  style: TextStyle(color: Z.muted, fontSize: 11, fontWeight: FontWeight.w600)),
-                              Text('Referral bonus credited',
-                                  style: TextStyle(color: Z.muted, fontSize: 9.5)),
+                              Text(
+                                'Total earned',
+                                style: TextStyle(
+                                  color: Z.muted,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                'Referral bonus credited',
+                                style: TextStyle(color: Z.muted, fontSize: 9.5),
+                              ),
                             ],
                           ),
                         ),
                         ZPill(
-                          label: '₹${data!.referralBonus.toStringAsFixed(0)} / FRIEND',
+                          label:
+                              '₹${data!.referralBonus.toStringAsFixed(0)} / FRIEND',
                           color: Z.gold,
                         ),
                       ],
@@ -167,27 +191,47 @@ class _EarningsScreenState extends State<EarningsScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(Fmt.money(data!.totalEarned),
-                            style: const TextStyle(
-                                fontSize: 38, fontWeight: FontWeight.w900, letterSpacing: -1.4, height: 1)),
+                        Text(
+                          Fmt.money(data!.totalEarned),
+                          style: const TextStyle(
+                            fontSize: 38,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -1.4,
+                            height: 1,
+                          ),
+                        ),
                         if (data!.pending > 0)
                           Padding(
                             padding: const EdgeInsets.only(left: 10, bottom: 4),
-                            child: Text('+ ${Fmt.money(data!.pending)} pending',
-                                style: const TextStyle(color: Z.gold, fontSize: 11.5, fontWeight: FontWeight.w600)),
+                            child: Text(
+                              '+ ${Fmt.money(data!.pending)} pending',
+                              style: const TextStyle(
+                                color: Z.gold,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                       ],
                     ),
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        _stat('FRIENDS JOINED', '${data!.joinedCount}', Z.green),
+                        _stat(
+                          'FRIENDS JOINED',
+                          '${data!.joinedCount}',
+                          Z.green,
+                        ),
                         Container(
                           width: 1,
                           height: 26,
                           color: Colors.white.withOpacity(0.08),
                         ),
-                        _stat('TOTAL INVITES', '${data!.referralCount}', Z.text),
+                        _stat(
+                          'TOTAL INVITES',
+                          '${data!.referralCount}',
+                          Z.text,
+                        ),
                       ],
                     ),
                   ],
@@ -199,34 +243,60 @@ class _EarningsScreenState extends State<EarningsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('YOUR REFERRAL CODE',
-                        style: TextStyle(
-                            fontSize: 9.5, letterSpacing: 1.3, color: Z.muted, fontWeight: FontWeight.w800)),
+                    const Text(
+                      'YOUR REFERRAL CODE',
+                      style: TextStyle(
+                        fontSize: 9.5,
+                        letterSpacing: 1.3,
+                        color: Z.muted,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     GestureDetector(
                       onTap: _copyCode,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 13,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.black.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: Z.green.withOpacity(0.35), style: BorderStyle.solid),
+                          border: Border.all(
+                            color: Z.green.withOpacity(0.35),
+                            style: BorderStyle.solid,
+                          ),
                         ),
                         child: Row(
                           children: [
                             Expanded(
                               child: Text(
-                                data!.referralCode.isEmpty ? '—' : data!.referralCode,
+                                data!.referralCode.isEmpty
+                                    ? '—'
+                                    : data!.referralCode,
                                 style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 3,
-                                    color: Z.green),
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 3,
+                                  color: Z.green,
+                                ),
                               ),
                             ),
-                            const Icon(Icons.copy_rounded, color: Z.muted, size: 18),
+                            const Icon(
+                              Icons.copy_rounded,
+                              color: Z.muted,
+                              size: 18,
+                            ),
                             const SizedBox(width: 5),
-                            const Text('COPY', style: TextStyle(color: Z.muted, fontSize: 9, fontWeight: FontWeight.w800)),
+                            const Text(
+                              'COPY',
+                              style: TextStyle(
+                                color: Z.muted,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -268,13 +338,27 @@ class _EarningsScreenState extends State<EarningsScreen> {
                 ),
               ),
               const SizedBox(height: 22),
-              const SectionHeading(title: 'How it works', subtitle: 'Earn every time a friend activates their first pass'),
+              const SectionHeading(
+                title: 'How it works',
+                subtitle: 'Earn every time a friend activates their first pass',
+              ),
               const SizedBox(height: 12),
               for (final step in [
-                (Icons.share_rounded, 'Share your code', 'Send your code to captain friends on WhatsApp or Telegram.'),
-                (Icons.person_add_alt_1_rounded, 'Friend signs up', 'They enter your code while creating their zupick account.'),
-                (Icons.currency_rupee_rounded, 'You earn ₹${data!.referralBonus.toStringAsFixed(0)}',
-                    'Bonus is credited after their first successful pass purchase.'),
+                (
+                  Icons.share_rounded,
+                  'Share your code',
+                  'Send your code to captain friends on WhatsApp or Telegram.',
+                ),
+                (
+                  Icons.person_add_alt_1_rounded,
+                  'Friend signs up',
+                  'They enter your code while creating their zupick account.',
+                ),
+                (
+                  Icons.currency_rupee_rounded,
+                  'You earn ₹${data!.referralBonus.toStringAsFixed(0)}',
+                  'Bonus is credited after their first successful pass purchase.',
+                ),
               ]) ...[
                 GlassCard(
                   padding: const EdgeInsets.all(13),
@@ -294,9 +378,22 @@ class _EarningsScreenState extends State<EarningsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(step.$2, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
+                            Text(
+                              step.$2,
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                             const SizedBox(height: 2),
-                            Text(step.$3, style: const TextStyle(color: Z.muted, fontSize: 10.5, height: 1.4)),
+                            Text(
+                              step.$3,
+                              style: const TextStyle(
+                                color: Z.muted,
+                                fontSize: 10.5,
+                                height: 1.4,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -306,7 +403,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
                 const SizedBox(height: 8),
               ],
               const SizedBox(height: 12),
-              SectionHeading(title: 'Referral activity', subtitle: '${data!.referralCount} total invites'),
+              SectionHeading(
+                title: 'Referral activity',
+                subtitle: '${data!.referralCount} total invites',
+              ),
               const SizedBox(height: 10),
               if (data!.referrals.isEmpty)
                 GlassCard(
@@ -318,7 +418,11 @@ class _EarningsScreenState extends State<EarningsScreen> {
                       Expanded(
                         child: Text(
                           'No friends have joined with your code yet. Share it now — you earn when they activate their first pass.',
-                          style: TextStyle(color: Z.muted, fontSize: 11.5, height: 1.5),
+                          style: TextStyle(
+                            color: Z.muted,
+                            fontSize: 11.5,
+                            height: 1.5,
+                          ),
                         ),
                       ),
                     ],
@@ -327,7 +431,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
               else
                 for (final r in data!.referrals) ...[
                   GlassCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 11,
+                    ),
                     child: Row(
                       children: [
                         Container(
@@ -340,7 +447,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
                           alignment: Alignment.center,
                           child: Text(
                             r.name.isEmpty ? 'Z' : r.name[0].toUpperCase(),
-                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 11),
@@ -348,9 +458,20 @@ class _EarningsScreenState extends State<EarningsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(r.name, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
-                              Text('${r.phone} · ${Fmt.date(r.createdAt)}',
-                                  style: const TextStyle(color: Z.muted, fontSize: 10)),
+                              Text(
+                                r.name,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                '${r.phone} · ${Fmt.date(r.createdAt)}',
+                                style: const TextStyle(
+                                  color: Z.muted,
+                                  fontSize: 10,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -358,16 +479,25 @@ class _EarningsScreenState extends State<EarningsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              r.status == 'credited' ? '+ ${Fmt.money(r.bonus)}' : Fmt.money(r.bonus),
+                              r.status == 'credited'
+                                  ? '+ ${Fmt.money(r.bonus)}'
+                                  : Fmt.money(r.bonus),
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w800,
-                                color: r.status == 'credited' ? Z.green : Z.gold,
+                                color: r.status == 'credited'
+                                    ? Z.green
+                                    : Z.gold,
                               ),
                             ),
                             Text(
-                              r.status == 'credited' ? 'Credited' : 'Pending first pass',
-                              style: const TextStyle(color: Z.muted, fontSize: 9),
+                              r.status == 'credited'
+                                  ? 'Credited'
+                                  : 'Pending first pass',
+                              style: const TextStyle(
+                                color: Z.muted,
+                                fontSize: 9,
+                              ),
                             ),
                           ],
                         ),
@@ -392,10 +522,24 @@ class _EarningsScreenState extends State<EarningsScreen> {
     return Expanded(
       child: Column(
         children: [
-          Text(value, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: color)),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: color,
+            ),
+          ),
           const SizedBox(height: 2),
-          Text(label,
-              style: const TextStyle(fontSize: 8.5, letterSpacing: 0.9, color: Z.muted, fontWeight: FontWeight.w800)),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 8.5,
+              letterSpacing: 0.9,
+              color: Z.muted,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ],
       ),
     );

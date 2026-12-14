@@ -63,10 +63,18 @@ class ZLogo extends StatelessWidget {
         gradient: Z.brandGradient,
         borderRadius: BorderRadius.circular(size * 0.3),
         boxShadow: [
-          BoxShadow(color: Z.green.withOpacity(0.35), blurRadius: size * 0.6, offset: const Offset(0, 8)),
+          BoxShadow(
+            color: Z.green.withOpacity(0.35),
+            blurRadius: size * 0.6,
+            offset: const Offset(0, 8),
+          ),
         ],
       ),
-      child: Icon(Icons.bolt_rounded, color: const Color(0xFF04200F), size: size * 0.62),
+      child: Icon(
+        Icons.bolt_rounded,
+        color: const Color(0xFF04200F),
+        size: size * 0.62,
+      ),
     );
     if (!wordmark) return mark;
     return Row(
@@ -76,7 +84,12 @@ class ZLogo extends StatelessWidget {
         const SizedBox(width: 10),
         const Text(
           'zupick',
-          style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, letterSpacing: -0.4, color: Z.text),
+          style: TextStyle(
+            fontSize: 21,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.4,
+            color: Z.text,
+          ),
         ),
       ],
     );
@@ -103,14 +116,20 @@ class GlassCard extends StatelessWidget {
     final content = Container(
       padding: padding,
       decoration: BoxDecoration(
-        gradient: gradient ??
+        gradient:
+            gradient ??
             LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Colors.white.withOpacity(0.065), Colors.white.withOpacity(0.02)],
+              colors: [
+                Colors.white.withOpacity(0.065),
+                Colors.white.withOpacity(0.02),
+              ],
             ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: borderColor ?? Colors.white.withOpacity(0.09)),
+        border: Border.all(
+          color: borderColor ?? Colors.white.withOpacity(0.09),
+        ),
       ),
       child: child,
     );
@@ -196,10 +215,16 @@ class ZButton extends StatelessWidget {
           border: kind == ZButtonKind.ghost
               ? Border.all(color: Colors.white.withOpacity(0.16))
               : kind == ZButtonKind.danger
-                  ? Border.all(color: Z.danger.withOpacity(0.35))
-                  : null,
+              ? Border.all(color: Z.danger.withOpacity(0.35))
+              : null,
           boxShadow: gradient != null
-              ? [BoxShadow(color: Z.green.withOpacity(0.25), blurRadius: 26, offset: const Offset(0, 12))]
+              ? [
+                  BoxShadow(
+                    color: Z.green.withOpacity(0.25),
+                    blurRadius: 26,
+                    offset: const Offset(0, 12),
+                  ),
+                ]
               : null,
         ),
         child: Material(
@@ -208,7 +233,10 @@ class ZButton extends StatelessWidget {
             onTap: (onPressed == null || loading) ? null : onPressed,
             borderRadius: BorderRadius.circular(999),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: small ? 16 : 22, vertical: small ? 10 : 14),
+              padding: EdgeInsets.symmetric(
+                horizontal: small ? 16 : 22,
+                vertical: small ? 10 : 14,
+              ),
               child: child,
             ),
           ),
@@ -223,7 +251,13 @@ class ZPill extends StatelessWidget {
   final Color color;
   final IconData? icon;
   final bool outlined;
-  const ZPill({super.key, required this.label, this.color = Z.green, this.icon, this.outlined = false});
+  const ZPill({
+    super.key,
+    required this.label,
+    this.color = Z.green,
+    this.icon,
+    this.outlined = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -241,7 +275,15 @@ class ZPill extends StatelessWidget {
             Icon(icon, size: 12, color: color),
             const SizedBox(width: 5),
           ],
-          Text(label, style: TextStyle(color: color, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.2)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.2,
+            ),
+          ),
         ],
       ),
     );
@@ -252,7 +294,12 @@ class SectionHeading extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Widget? action;
-  const SectionHeading({super.key, required this.title, this.subtitle, this.action});
+  const SectionHeading({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -263,10 +310,20 @@ class SectionHeading extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                ),
+              ),
               if (subtitle != null) ...[
                 const SizedBox(height: 3),
-                Text(subtitle!, style: const TextStyle(color: Z.muted, fontSize: 12)),
+                Text(
+                  subtitle!,
+                  style: const TextStyle(color: Z.muted, fontSize: 12),
+                ),
               ],
             ],
           ),
@@ -290,12 +347,22 @@ class PlatformBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: platform.color,
         borderRadius: BorderRadius.circular(size * 0.3),
-        boxShadow: [BoxShadow(color: platform.color.withOpacity(0.25), blurRadius: 16, offset: const Offset(0, 6))],
+        boxShadow: [
+          BoxShadow(
+            color: platform.color.withOpacity(0.25),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       alignment: Alignment.center,
       child: Text(
         platform.short,
-        style: TextStyle(color: const Color(0xFF07110C), fontWeight: FontWeight.w900, fontSize: size * 0.36),
+        style: TextStyle(
+          color: const Color(0xFF07110C),
+          fontWeight: FontWeight.w900,
+          fontSize: size * 0.36,
+        ),
       ),
     );
   }
@@ -305,19 +372,28 @@ class GlowRing extends StatefulWidget {
   final bool active;
   final String label;
   final VoidCallback? onTap;
-  const GlowRing({super.key, required this.active, required this.label, this.onTap});
+  const GlowRing({
+    super.key,
+    required this.active,
+    required this.label,
+    this.onTap,
+  });
 
   @override
   State<GlowRing> createState() => _GlowRingState();
 }
 
-class _GlowRingState extends State<GlowRing> with SingleTickerProviderStateMixin {
+class _GlowRingState extends State<GlowRing>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c;
 
   @override
   void initState() {
     super.initState();
-    _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat(reverse: true);
+    _c = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    )..repeat(reverse: true);
   }
 
   @override
@@ -340,13 +416,29 @@ class _GlowRingState extends State<GlowRing> with SingleTickerProviderStateMixin
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: widget.active
-                  ? const RadialGradient(colors: [Color(0xFF36FFA2), Color(0xFF0DA65C)], center: Alignment(-0.3, -0.4))
-                  : RadialGradient(colors: [Colors.white.withOpacity(0.08), Colors.white.withOpacity(0.02)]),
+                  ? const RadialGradient(
+                      colors: [Color(0xFF36FFA2), Color(0xFF0DA65C)],
+                      center: Alignment(-0.3, -0.4),
+                    )
+                  : RadialGradient(
+                      colors: [
+                        Colors.white.withOpacity(0.08),
+                        Colors.white.withOpacity(0.02),
+                      ],
+                    ),
               boxShadow: widget.active
-                  ? [BoxShadow(color: Z.green.withOpacity(glow), blurRadius: 46, spreadRadius: 6)]
+                  ? [
+                      BoxShadow(
+                        color: Z.green.withOpacity(glow),
+                        blurRadius: 46,
+                        spreadRadius: 6,
+                      ),
+                    ]
                   : [],
               border: Border.all(
-                color: widget.active ? Colors.white.withOpacity(0.25) : Colors.white.withOpacity(0.1),
+                color: widget.active
+                    ? Colors.white.withOpacity(0.25)
+                    : Colors.white.withOpacity(0.1),
                 width: 1.2,
               ),
             ),
@@ -354,7 +446,9 @@ class _GlowRingState extends State<GlowRing> with SingleTickerProviderStateMixin
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  widget.active ? Icons.power_settings_new_rounded : Icons.power_settings_new_rounded,
+                  widget.active
+                      ? Icons.power_settings_new_rounded
+                      : Icons.power_settings_new_rounded,
                   size: 38,
                   color: widget.active ? const Color(0xFF04200F) : Z.muted,
                 ),
@@ -409,11 +503,23 @@ class TimeCells extends StatelessWidget {
                 children: [
                   Text(
                     cells[i][0].toString().padLeft(2, '0'),
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color, height: 1),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: color,
+                      height: 1,
+                    ),
                   ),
                   const SizedBox(height: 3),
-                  Text(cells[i][1] as String,
-                      style: const TextStyle(fontSize: 8, color: Z.muted, letterSpacing: 1, fontWeight: FontWeight.w700)),
+                  Text(
+                    cells[i][1] as String,
+                    style: const TextStyle(
+                      fontSize: 8,
+                      color: Z.muted,
+                      letterSpacing: 1,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -431,8 +537,13 @@ void showToast(BuildContext context, String message, {bool error = false}) {
       SnackBar(
         content: Row(
           children: [
-            Icon(error ? Icons.error_outline_rounded : Icons.check_circle_outline_rounded,
-                color: error ? Z.danger : Z.green, size: 18),
+            Icon(
+              error
+                  ? Icons.error_outline_rounded
+                  : Icons.check_circle_outline_rounded,
+              color: error ? Z.danger : Z.green,
+              size: 18,
+            ),
             const SizedBox(width: 9),
             Expanded(child: Text(message)),
           ],
@@ -446,7 +557,12 @@ class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? sub;
-  const EmptyState({super.key, required this.icon, required this.title, this.sub});
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.sub,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -457,14 +573,28 @@ class EmptyState extends StatelessWidget {
           Container(
             width: 64,
             height: 64,
-            decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.05),
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Icon(icon, color: Z.muted, size: 30),
           ),
           const SizedBox(height: 14),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5),
+          ),
           if (sub != null) ...[
             const SizedBox(height: 5),
-            Text(sub!, textAlign: TextAlign.center, style: const TextStyle(color: Z.muted, fontSize: 12.5, height: 1.4)),
+            Text(
+              sub!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Z.muted,
+                fontSize: 12.5,
+                height: 1.4,
+              ),
+            ),
           ],
         ],
       ),
@@ -472,9 +602,9 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-class BackButton extends StatelessWidget {
+class ZBackButton extends StatelessWidget {
   final VoidCallback? onTap;
-  const BackButton({super.key, this.onTap});
+  const ZBackButton({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -490,7 +620,11 @@ class BackButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withOpacity(0.1)),
           ),
-          child: const Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: Z.text),
+          child: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 16,
+            color: Z.text,
+          ),
         ),
       ),
     );

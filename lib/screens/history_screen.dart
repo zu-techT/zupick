@@ -54,10 +54,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   List<HistoryEntry> get filtered => entries.where((e) {
-        if (filter == 'accepted') return e.accepted;
-        if (filter == 'rejected') return !e.accepted;
-        return true;
-      }).toList();
+    if (filter == 'accepted') return e.accepted;
+    if (filter == 'rejected') return !e.accepted;
+    return true;
+  }).toList();
 
   int get acceptedCount => entries.where((e) => e.accepted).length;
 
@@ -77,7 +77,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (ctx) => Padding(
         padding: const EdgeInsets.fromLTRB(22, 16, 22, 28),
         child: Column(
@@ -88,7 +90,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
               child: Container(
                 width: 44,
                 height: 4,
-                decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
             ),
             const SizedBox(height: 18),
@@ -100,10 +105,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${meta.name} ride',
-                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-                      Text(Fmt.date(entry.createdAt, time: true),
-                          style: const TextStyle(color: Z.muted, fontSize: 11)),
+                      Text(
+                        '${meta.name} ride',
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        Fmt.date(entry.createdAt, time: true),
+                        style: const TextStyle(color: Z.muted, fontSize: 11),
+                      ),
                     ],
                   ),
                 ),
@@ -115,11 +127,25 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
             const SizedBox(height: 18),
             if (entry.fare != null)
-              _detailRow(Icons.currency_rupee_rounded, 'Fare', Fmt.money(entry.fare)),
+              _detailRow(
+                Icons.currency_rupee_rounded,
+                'Fare',
+                Fmt.money(entry.fare),
+              ),
             if ((entry.pickup ?? '').isNotEmpty)
-              _detailRow(Icons.trip_origin_rounded, 'Pickup', entry.pickup!, color: Z.green),
+              _detailRow(
+                Icons.trip_origin_rounded,
+                'Pickup',
+                entry.pickup!,
+                color: Z.green,
+              ),
             if ((entry.dropoff ?? '').isNotEmpty)
-              _detailRow(Icons.location_on_rounded, 'Drop', entry.dropoff!, color: Z.danger),
+              _detailRow(
+                Icons.location_on_rounded,
+                'Drop',
+                entry.dropoff!,
+                color: Z.danger,
+              ),
             const SizedBox(height: 8),
             const Text(
               'zupick recorded this from the ride offer screen. No passenger contact details are stored.',
@@ -142,7 +168,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  Widget _detailRow(IconData icon, String label, String value, {Color color = Z.text}) {
+  Widget _detailRow(
+    IconData icon,
+    String label,
+    String value, {
+    Color color = Z.text,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -157,7 +188,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: color),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 12.5,
+                color: color,
+              ),
             ),
           ),
         ],
@@ -185,16 +220,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('YOUR RIDES',
-                                style: TextStyle(
-                                    fontSize: 9.5,
-                                    letterSpacing: 1.6,
-                                    color: Z.muted,
-                                    fontWeight: FontWeight.w700)),
+                            const Text(
+                              'YOUR RIDES',
+                              style: TextStyle(
+                                fontSize: 9.5,
+                                letterSpacing: 1.6,
+                                color: Z.muted,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                             const SizedBox(height: 3),
-                            const Text('History',
-                                style: TextStyle(
-                                    fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
+                            const Text(
+                              'History',
+                              style: TextStyle(
+                                fontSize: 23,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: -0.6,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -220,7 +263,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               margin: const EdgeInsets.only(right: 6),
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
-                                color: filter == f.$1 ? Z.green : Colors.white.withOpacity(0.04),
+                                color: filter == f.$1
+                                    ? Z.green
+                                    : Colors.white.withOpacity(0.04),
                                 borderRadius: BorderRadius.circular(999),
                                 border: Border.all(
                                   color: filter == f.$1
@@ -234,7 +279,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
-                                  color: filter == f.$1 ? const Color(0xFF04200F) : Z.muted,
+                                  color: filter == f.$1
+                                      ? const Color(0xFF04200F)
+                                      : Z.muted,
                                 ),
                               ),
                             ),
@@ -289,24 +336,45 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           color: Z.danger.withOpacity(0.16),
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        child: const Icon(Icons.delete_outline_rounded, color: Z.danger),
+                        child: const Icon(
+                          Icons.delete_outline_rounded,
+                          color: Z.danger,
+                        ),
                       ),
                       confirmDismiss: (_) async {
                         return await showDialog<bool>(
                               context: context,
                               builder: (ctx) => AlertDialog(
                                 backgroundColor: Z.surface,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                                title: const Text('Delete record?', style: TextStyle(fontSize: 17)),
-                                content: const Text('This removes the ride from your history.',
-                                    style: TextStyle(color: Z.muted, fontSize: 13)),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                title: const Text(
+                                  'Delete record?',
+                                  style: TextStyle(fontSize: 17),
+                                ),
+                                content: const Text(
+                                  'This removes the ride from your history.',
+                                  style: TextStyle(
+                                    color: Z.muted,
+                                    fontSize: 13,
+                                  ),
+                                ),
                                 actions: [
                                   TextButton(
-                                      onPressed: () => Navigator.pop(ctx, false),
-                                      child: const Text('Cancel', style: TextStyle(color: Z.muted))),
+                                    onPressed: () => Navigator.pop(ctx, false),
+                                    child: const Text(
+                                      'Cancel',
+                                      style: TextStyle(color: Z.muted),
+                                    ),
+                                  ),
                                   TextButton(
-                                      onPressed: () => Navigator.pop(ctx, true),
-                                      child: const Text('Delete', style: TextStyle(color: Z.danger))),
+                                    onPressed: () => Navigator.pop(ctx, true),
+                                    child: const Text(
+                                      'Delete',
+                                      style: TextStyle(color: Z.danger),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ) ??
@@ -314,10 +382,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       },
                       onDismissed: (_) => _delete(entry),
                       child: GlassCard(
-                        padding: 0,
+                        padding: EdgeInsets.zero,
                         onTap: () => _openEntry(entry),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 12,
+                          ),
                           child: Row(
                             children: [
                               PlatformBadge(meta, size: 38),
@@ -328,12 +399,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   children: [
                                     Row(
                                       children: [
-                                        Text(meta.name,
-                                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+                                        Text(
+                                          meta.name,
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
                                         const SizedBox(width: 6),
                                         if (entry.fare != null)
-                                          Text('· ${Fmt.money(entry.fare)}',
-                                              style: const TextStyle(fontSize: 12, color: Z.text)),
+                                          Text(
+                                            '· ${Fmt.money(entry.fare)}',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: Z.text,
+                                            ),
+                                          ),
                                       ],
                                     ),
                                     const SizedBox(height: 3),
@@ -344,7 +425,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                           .join(' → '),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(color: Z.muted, fontSize: 10.5),
+                                      style: const TextStyle(
+                                        color: Z.muted,
+                                        fontSize: 10.5,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -353,13 +437,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   ZPill(
-                                    label: entry.accepted ? 'ACCEPTED' : 'SKIPPED',
+                                    label: entry.accepted
+                                        ? 'ACCEPTED'
+                                        : 'SKIPPED',
                                     color: entry.accepted ? Z.green : Z.danger,
                                   ),
                                   const SizedBox(height: 5),
                                   Text(
                                     Fmt.date(entry.createdAt, time: true),
-                                    style: const TextStyle(color: Z.muted, fontSize: 9),
+                                    style: const TextStyle(
+                                      color: Z.muted,
+                                      fontSize: 9,
+                                    ),
                                   ),
                                 ],
                               ),

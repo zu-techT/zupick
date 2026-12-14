@@ -53,12 +53,15 @@ class _HelpScreenState extends State<HelpScreen> {
           ..clear()
           ..addAll(list);
         if (list.isEmpty) {
-          messages.add(SupportMessage(
-            role: 'bot',
-            body: 'Hi ${AppState.instance.account?.user.name.split(' ').first ?? 'Captain'}! '
-                'Main zupick assistant hoon. Payment, pass activation, auto-accept setup ya referral — kuch bhi poochho.',
-            createdAt: DateTime.now(),
-          ));
+          messages.add(
+            SupportMessage(
+              role: 'bot',
+              body:
+                  'Hi ${AppState.instance.account?.user.name.split(' ').first ?? 'Captain'}! '
+                  'Main zupick assistant hoon. Payment, pass activation, auto-accept setup ya referral — kuch bhi poochho.',
+              createdAt: DateTime.now(),
+            ),
+          );
         }
         faqs = ((data['faqs'] as List?) ?? [])
             .whereType<Map>()
@@ -95,7 +98,9 @@ class _HelpScreenState extends State<HelpScreen> {
     _input.clear();
     setState(() {
       sending = true;
-      messages.add(SupportMessage(role: 'user', body: body, createdAt: DateTime.now()));
+      messages.add(
+        SupportMessage(role: 'user', body: body, createdAt: DateTime.now()),
+      );
     });
     _scrollToEnd();
     try {
@@ -135,7 +140,7 @@ class _HelpScreenState extends State<HelpScreen> {
                 padding: const EdgeInsets.fromLTRB(18, 10, 18, 8),
                 child: Row(
                   children: [
-                    const BackButton(),
+                    const ZBackButton(),
                     const SizedBox(width: 4),
                     Container(
                       width: 40,
@@ -144,46 +149,79 @@ class _HelpScreenState extends State<HelpScreen> {
                         gradient: Z.brandGradient,
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: const Icon(Icons.support_agent_rounded, color: Color(0xFF04200F), size: 22),
+                      child: const Icon(
+                        Icons.support_agent_rounded,
+                        color: Color(0xFF04200F),
+                        size: 22,
+                      ),
                     ),
                     const SizedBox(width: 11),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Smart Help',
-                              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, letterSpacing: -0.3)),
+                          const Text(
+                            'Smart Help',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.3,
+                            ),
+                          ),
                           const SizedBox(height: 2),
                           Row(
                             children: [
                               Container(
                                 width: 6,
                                 height: 6,
-                                decoration: const BoxDecoration(color: Z.green, shape: BoxShape.circle),
+                                decoration: const BoxDecoration(
+                                  color: Z.green,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
                               const SizedBox(width: 5),
-                              const Text('Assistant online · replies instantly',
-                                  style: TextStyle(color: Z.muted, fontSize: 10)),
+                              const Text(
+                                'Assistant online · replies instantly',
+                                style: TextStyle(color: Z.muted, fontSize: 10),
+                              ),
                             ],
                           ),
                         ],
                       ),
                     ),
                     GestureDetector(
-                      onTap: () => _open(config?.supportTelegram ?? 'https://t.me/zupick_official'),
+                      onTap: () => _open(
+                        config?.supportTelegram ??
+                            'https://t.me/zupick_official',
+                      ),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 7,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.1),
+                          ),
                         ),
                         child: const Row(
                           children: [
-                            Icon(Icons.telegram_rounded, size: 13, color: Z.muted),
+                            Icon(
+                              Icons.telegram_rounded,
+                              size: 13,
+                              color: Z.muted,
+                            ),
                             SizedBox(width: 4),
-                            Text('Telegram',
-                                style: TextStyle(fontSize: 10, color: Z.muted, fontWeight: FontWeight.w700)),
+                            Text(
+                              'Telegram',
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: Z.muted,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -193,44 +231,56 @@ class _HelpScreenState extends State<HelpScreen> {
               ),
               Expanded(
                 child: loading
-                    ? const Center(child: CircularProgressIndicator(color: Z.green))
+                    ? const Center(
+                        child: CircularProgressIndicator(color: Z.green),
+                      )
                     : error != null
-                        ? EmptyState(
-                            icon: Icons.wifi_off_rounded,
-                            title: 'Chat unavailable',
-                            sub: error,
-                          )
-                        : ListView(
-                            controller: _scroll,
-                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
-                            children: [
-                              for (final m in messages) _Bubble(message: m),
-                              if (sending)
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 6, bottom: 4),
-                                  child: _Typing(),
-                                ),
-                              if (faqs.isNotEmpty) ...[
-                                const SizedBox(height: 18),
-                                const Text('QUICK ANSWERS',
-                                    style: TextStyle(
-                                        fontSize: 9,
-                                        letterSpacing: 1.3,
-                                        color: Z.muted,
-                                        fontWeight: FontWeight.w800)),
-                                const SizedBox(height: 8),
-                                for (final faq in faqs) _FaqTile(faq: faq),
-                              ],
-                              const SizedBox(height: 12),
-                            ],
-                          ),
+                    ? EmptyState(
+                        icon: Icons.wifi_off_rounded,
+                        title: 'Chat unavailable',
+                        sub: error,
+                      )
+                    : ListView(
+                        controller: _scroll,
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                        children: [
+                          for (final m in messages) _Bubble(message: m),
+                          if (sending)
+                            const Padding(
+                              padding: EdgeInsets.only(top: 6, bottom: 4),
+                              child: _Typing(),
+                            ),
+                          if (faqs.isNotEmpty) ...[
+                            const SizedBox(height: 18),
+                            const Text(
+                              'QUICK ANSWERS',
+                              style: TextStyle(
+                                fontSize: 9,
+                                letterSpacing: 1.3,
+                                color: Z.muted,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            for (final faq in faqs) _FaqTile(faq: faq),
+                          ],
+                          const SizedBox(height: 12),
+                        ],
+                      ),
               ),
               if (!loading && error == null)
                 Container(
-                  padding: EdgeInsets.fromLTRB(12, 9, 12, MediaQuery.of(context).padding.bottom + 10),
+                  padding: EdgeInsets.fromLTRB(
+                    12,
+                    9,
+                    12,
+                    MediaQuery.of(context).padding.bottom + 10,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF07130D).withOpacity(0.98),
-                    border: Border(top: BorderSide(color: Colors.white.withOpacity(0.07))),
+                    border: Border(
+                      top: BorderSide(color: Colors.white.withOpacity(0.07)),
+                    ),
                   ),
                   child: Column(
                     children: [
@@ -240,19 +290,29 @@ class _HelpScreenState extends State<HelpScreen> {
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: quickPrompts.length,
-                            separatorBuilder: (_, __) => const SizedBox(width: 6),
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(width: 6),
                             itemBuilder: (context, i) => GestureDetector(
                               onTap: () => _send(quickPrompts[i]),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 11),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 11,
+                                ),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: Colors.white.withOpacity(0.04),
                                   borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                                  border: Border.all(
+                                    color: Colors.white.withOpacity(0.1),
+                                  ),
                                 ),
-                                child: Text(quickPrompts[i],
-                                    style: const TextStyle(fontSize: 10, color: Z.muted)),
+                                child: Text(
+                                  quickPrompts[i],
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: Z.muted,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -294,10 +354,15 @@ class _HelpScreenState extends State<HelpScreen> {
                                   ? const Padding(
                                       padding: EdgeInsets.all(13),
                                       child: CircularProgressIndicator(
-                                          strokeWidth: 2, color: Color(0xFF04200F)),
+                                        strokeWidth: 2,
+                                        color: Color(0xFF04200F),
+                                      ),
                                     )
-                                  : const Icon(Icons.arrow_upward_rounded,
-                                      color: Color(0xFF04200F), size: 21),
+                                  : const Icon(
+                                      Icons.arrow_upward_rounded,
+                                      color: Color(0xFF04200F),
+                                      size: 21,
+                                    ),
                             ),
                           ),
                         ],
@@ -324,14 +389,22 @@ class _Bubble extends StatelessWidget {
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.78,
+        ),
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.fromLTRB(13, 10, 13, 8),
         decoration: BoxDecoration(
           gradient: mine
-              ? LinearGradient(colors: [Z.green.withOpacity(0.9), const Color(0xFF0FB961)])
+              ? LinearGradient(
+                  colors: [Z.green.withOpacity(0.9), const Color(0xFF0FB961)],
+                )
               : null,
-          color: mine ? null : (admin ? Z.gold.withOpacity(0.1) : Colors.white.withOpacity(0.05)),
+          color: mine
+              ? null
+              : (admin
+                    ? Z.gold.withOpacity(0.1)
+                    : Colors.white.withOpacity(0.05)),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(16),
             topRight: const Radius.circular(16),
@@ -352,9 +425,15 @@ class _Bubble extends StatelessWidget {
             if (admin)
               const Padding(
                 padding: EdgeInsets.only(bottom: 4),
-                child: Text('ZUPICK TEAM',
-                    style: TextStyle(
-                        fontSize: 8.5, letterSpacing: 1, color: Z.gold, fontWeight: FontWeight.w800)),
+                child: Text(
+                  'ZUPICK TEAM',
+                  style: TextStyle(
+                    fontSize: 8.5,
+                    letterSpacing: 1,
+                    color: Z.gold,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             Text(
               message.body,
@@ -369,7 +448,9 @@ class _Bubble extends StatelessWidget {
               Fmt.date(message.createdAt, time: true),
               style: TextStyle(
                 fontSize: 8,
-                color: mine ? const Color(0xFF03220F).withOpacity(0.6) : Z.muted,
+                color: mine
+                    ? const Color(0xFF03220F).withOpacity(0.6)
+                    : Z.muted,
               ),
             ),
           ],
@@ -401,14 +482,22 @@ class _FaqTile extends StatelessWidget {
           collapsedIconColor: Z.muted,
           title: Text(
             '${faq['q']}',
-            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, height: 1.4),
+            style: const TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              height: 1.4,
+            ),
           ),
           children: [
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
                 '${faq['a']}',
-                style: const TextStyle(color: Z.muted, fontSize: 11, height: 1.55),
+                style: const TextStyle(
+                  color: Z.muted,
+                  fontSize: 11,
+                  height: 1.55,
+                ),
               ),
             ),
           ],
@@ -459,7 +548,9 @@ class _TypingState extends State<_Typing> with SingleTickerProviderStateMixin {
                 height: 5,
                 margin: const EdgeInsets.symmetric(horizontal: 1.5),
                 decoration: BoxDecoration(
-                  color: Z.muted.withOpacity(0.35 + (t < 0.5 ? t : 1 - t) * 0.65),
+                  color: Z.muted.withOpacity(
+                    0.35 + (t < 0.5 ? t : 1 - t) * 0.65,
+                  ),
                   shape: BoxShape.circle,
                 ),
               );

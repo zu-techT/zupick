@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/api.dart';
 import '../core/app_state.dart';
+import '../core/config.dart';
 import '../core/theme.dart';
 import '../widgets/ui.dart';
 import 'shell_screen.dart';
@@ -64,10 +65,13 @@ class _AuthScreenState extends State<AuthScreen> {
       AppState.instance.setAccount(account);
       await AppState.instance.reloadConfig();
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const ShellScreen(),
-        transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
-      ));
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          pageBuilder: (_, __, ___) => const ShellScreen(),
+          transitionsBuilder: (_, anim, __, child) =>
+              FadeTransition(opacity: anim, child: child),
+        ),
+      );
     } on ApiException catch (e) {
       setState(() => _error = e.message);
     } finally {
@@ -87,7 +91,9 @@ class _AuthScreenState extends State<AuthScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Z.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
           Future<void> sendOtp() async {
@@ -103,7 +109,8 @@ class _AuthScreenState extends State<AuthScreen> {
                 info = data['devCode'] != null
                     ? 'Demo OTP: ${data['devCode']} (auto-filled)'
                     : 'OTP sent to your mobile';
-                if (data['devCode'] != null) otpCtrl.text = '${data['devCode']}';
+                if (data['devCode'] != null)
+                  otpCtrl.text = '${data['devCode']}';
               });
             } on ApiException catch (e) {
               setSheet(() => info = e.message);
@@ -119,7 +126,11 @@ class _AuthScreenState extends State<AuthScreen> {
             }
             setSheet(() => busy = true);
             try {
-              await Api.instance.resetPassword(phoneCtrl.text.trim(), otpCtrl.text.trim(), passCtrl.text);
+              await Api.instance.resetPassword(
+                phoneCtrl.text.trim(),
+                otpCtrl.text.trim(),
+                passCtrl.text,
+              );
               if (!ctx.mounted) return;
               Navigator.pop(ctx);
               showToast(context, 'Password updated. Please login.');
@@ -131,7 +142,12 @@ class _AuthScreenState extends State<AuthScreen> {
           }
 
           return Padding(
-            padding: EdgeInsets.fromLTRB(22, 18, 22, MediaQuery.of(ctx).viewInsets.bottom + 24),
+            padding: EdgeInsets.fromLTRB(
+              22,
+              18,
+              22,
+              MediaQuery.of(ctx).viewInsets.bottom + 24,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,21 +156,35 @@ class _AuthScreenState extends State<AuthScreen> {
                   child: Container(
                     width: 44,
                     height: 4,
-                    decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
+                    decoration: BoxDecoration(
+                      color: Colors.white24,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text('Reset password', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                const Text(
+                  'Reset password',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                ),
                 const SizedBox(height: 16),
                 TextField(
                   controller: phoneCtrl,
                   keyboardType: TextInputType.phone,
                   maxLength: 10,
-                  decoration: const InputDecoration(labelText: 'Registered mobile', counterText: ''),
+                  decoration: const InputDecoration(
+                    labelText: 'Registered mobile',
+                    counterText: '',
+                  ),
                 ),
                 if (!otpSent) ...[
                   const SizedBox(height: 12),
-                  ZButton(label: 'Send OTP', block: true, loading: busy, onPressed: sendOtp),
+                  ZButton(
+                    label: 'Send OTP',
+                    block: true,
+                    loading: busy,
+                    onPressed: sendOtp,
+                  ),
                 ] else ...[
                   const SizedBox(height: 12),
                   TextField(
@@ -166,14 +196,24 @@ class _AuthScreenState extends State<AuthScreen> {
                   TextField(
                     controller: passCtrl,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: 'New password'),
+                    decoration: const InputDecoration(
+                      labelText: 'New password',
+                    ),
                   ),
                   const SizedBox(height: 12),
-                  ZButton(label: 'Update password', block: true, loading: busy, onPressed: reset),
+                  ZButton(
+                    label: 'Update password',
+                    block: true,
+                    loading: busy,
+                    onPressed: reset,
+                  ),
                 ],
                 if (info != null) ...[
                   const SizedBox(height: 10),
-                  Text(info!, style: const TextStyle(color: Z.muted, fontSize: 12)),
+                  Text(
+                    info!,
+                    style: const TextStyle(color: Z.muted, fontSize: 12),
+                  ),
                 ],
               ],
             ),
@@ -200,21 +240,40 @@ class _AuthScreenState extends State<AuthScreen> {
                     const ZLogo(size: 34),
                     const Spacer(),
                     GestureDetector(
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _LangPicker())),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const _LangPicker()),
+                      ),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.1),
+                          ),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.language_rounded, size: 13, color: Z.muted),
+                            const Icon(
+                              Icons.language_rounded,
+                              size: 13,
+                              color: Z.muted,
+                            ),
                             const SizedBox(width: 5),
                             Text(
-                              languages.firstWhere((l) => l.code == s.code, orElse: () => languages.first).native,
-                              style: const TextStyle(fontSize: 11.5, color: Z.text),
+                              languages
+                                  .firstWhere(
+                                    (l) => l.code == s.code,
+                                    orElse: () => languages.first,
+                                  )
+                                  .native,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: Z.text,
+                              ),
                             ),
                           ],
                         ),
@@ -225,14 +284,23 @@ class _AuthScreenState extends State<AuthScreen> {
                 const SizedBox(height: 36),
                 Text(
                   _register ? 'Create your account' : 'Welcome back, Captain',
-                  style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: -0.7, height: 1.1),
+                  style: const TextStyle(
+                    fontSize: 27,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.7,
+                    height: 1.1,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   _register
                       ? 'Sign up once. Your pass and settings stay linked to this number.'
                       : 'Login to activate your pass and start auto-accepting rides.',
-                  style: const TextStyle(color: Z.muted, fontSize: 13, height: 1.5),
+                  style: const TextStyle(
+                    color: Z.muted,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
                 ),
                 const SizedBox(height: 22),
                 Container(
@@ -244,8 +312,16 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   child: Row(
                     children: [
-                      _tab('Login', !_register, () => setState(() => _register = false)),
-                      _tab('Create account', _register, () => setState(() => _register = true)),
+                      _tab(
+                        'Login',
+                        !_register,
+                        () => setState(() => _register = false),
+                      ),
+                      _tab(
+                        'Create account',
+                        _register,
+                        () => setState(() => _register = true),
+                      ),
                     ],
                   ),
                 ),
@@ -254,11 +330,21 @@ class _AuthScreenState extends State<AuthScreen> {
                   _input(_name, s.fullName, Icons.person_outline_rounded),
                   const SizedBox(height: 12),
                 ],
-                _input(_phone, s.mobile, Icons.phone_android_rounded,
-                    keyboard: TextInputType.phone, maxLength: 10),
+                _input(
+                  _phone,
+                  s.mobile,
+                  Icons.phone_android_rounded,
+                  keyboard: TextInputType.phone,
+                  maxLength: 10,
+                ),
                 const SizedBox(height: 12),
                 if (_register) ...[
-                  _input(_email, s.emailOptional, Icons.mail_outline_rounded, keyboard: TextInputType.emailAddress),
+                  _input(
+                    _email,
+                    s.emailOptional,
+                    Icons.mail_outline_rounded,
+                    keyboard: TextInputType.emailAddress,
+                  ),
                   const SizedBox(height: 12),
                 ],
                 TextField(
@@ -266,11 +352,17 @@ class _AuthScreenState extends State<AuthScreen> {
                   obscureText: !_showPass,
                   decoration: InputDecoration(
                     labelText: s.password,
-                    prefixIcon: const Icon(Icons.lock_outline_rounded, size: 19, color: Z.muted),
+                    prefixIcon: const Icon(
+                      Icons.lock_outline_rounded,
+                      size: 19,
+                      color: Z.muted,
+                    ),
                     suffixIcon: IconButton(
                       onPressed: () => setState(() => _showPass = !_showPass),
                       icon: Icon(
-                        _showPass ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        _showPass
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         size: 19,
                         color: Z.muted,
                       ),
@@ -279,12 +371,19 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
                 if (_register) ...[
                   const SizedBox(height: 12),
-                  _input(_referral, s.referralOptional, Icons.card_giftcard_rounded),
+                  _input(
+                    _referral,
+                    s.referralOptional,
+                    Icons.card_giftcard_rounded,
+                  ),
                 ],
                 if (_error != null) ...[
                   const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 11,
+                    ),
                     decoration: BoxDecoration(
                       color: Z.danger.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(12),
@@ -292,9 +391,21 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline_rounded, color: Z.danger, size: 17),
+                        const Icon(
+                          Icons.error_outline_rounded,
+                          color: Z.danger,
+                          size: 17,
+                        ),
                         const SizedBox(width: 8),
-                        Expanded(child: Text(_error!, style: const TextStyle(color: Color(0xFFFFB3B3), fontSize: 12.5))),
+                        Expanded(
+                          child: Text(
+                            _error!,
+                            style: const TextStyle(
+                              color: Color(0xFFFFB3B3),
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -310,13 +421,21 @@ class _AuthScreenState extends State<AuthScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('By continuing you accept our Terms.',
-                        style: TextStyle(color: Z.muted, fontSize: 10.5)),
+                    const Text(
+                      'By continuing you accept our Terms.',
+                      style: TextStyle(color: Z.muted, fontSize: 10.5),
+                    ),
                     if (!_register)
                       GestureDetector(
                         onTap: _showForgot,
-                        child: const Text('Forgot password?',
-                            style: TextStyle(color: Z.green, fontSize: 11.5, fontWeight: FontWeight.w600)),
+                        child: const Text(
+                          'Forgot password?',
+                          style: TextStyle(
+                            color: Z.green,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                   ],
                 ),
@@ -325,10 +444,16 @@ class _AuthScreenState extends State<AuthScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.shield_rounded, size: 13, color: Z.green.withOpacity(0.7)),
+                      Icon(
+                        Icons.shield_rounded,
+                        size: 13,
+                        color: Z.green.withOpacity(0.7),
+                      ),
                       const SizedBox(width: 6),
-                      const Text('Secure login · Your data stays private',
-                          style: TextStyle(color: Z.muted, fontSize: 10.5)),
+                      const Text(
+                        'Secure login · Your data stays private',
+                        style: TextStyle(color: Z.muted, fontSize: 10.5),
+                      ),
                     ],
                   ),
                 ),
@@ -392,13 +517,20 @@ class _LangPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Z.bg,
-      appBar: AppBar(title: const Text('Language', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
+      appBar: AppBar(
+        title: const Text(
+          'Language',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [
           for (final l in languages)
             ListTile(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
               title: Text(l.native),
               subtitle: Text(l.english, style: const TextStyle(fontSize: 11.5)),
               trailing: AppState.instance.language == l.code

@@ -31,11 +31,16 @@ class _LanguageScreenState extends State<LanguageScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('zp_language_chosen', true);
     if (!mounted) return;
-    final target = Api.instance.loggedIn ? const ShellScreen() : const AuthScreen();
-    Navigator.of(context).pushReplacement(PageRouteBuilder(
-      pageBuilder: (_, __, ___) => target,
-      transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
-    ));
+    final target = Api.instance.loggedIn
+        ? const ShellScreen()
+        : const AuthScreen();
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        pageBuilder: (_, __, ___) => target,
+        transitionsBuilder: (_, anim, __, child) =>
+            FadeTransition(opacity: anim, child: child),
+      ),
+    );
   }
 
   @override
@@ -54,13 +59,23 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   children: [
                     const ZLogo(size: 36),
                     const Spacer(),
-                    if (!widget.fromSplash) const BackButton(),
+                    if (!widget.fromSplash) const ZBackButton(),
                   ],
                 ),
                 const SizedBox(height: 34),
-                Text('Choose Your Language', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
+                Text(
+                  'Choose Your Language',
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.6,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text(s._pickLanguage, style: const TextStyle(color: Z.muted, fontSize: 13.5)),
+                Text(
+                  s._pickLanguage,
+                  style: const TextStyle(color: Z.muted, fontSize: 13.5),
+                ),
                 const SizedBox(height: 22),
                 Expanded(
                   child: ListView.separated(
@@ -73,12 +88,19 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         onTap: () => setState(() => selected = lang.code),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 180),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 15,
+                          ),
                           decoration: BoxDecoration(
-                            color: active ? Z.green.withOpacity(0.12) : Colors.white.withOpacity(0.04),
+                            color: active
+                                ? Z.green.withOpacity(0.12)
+                                : Colors.white.withOpacity(0.04),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: active ? Z.green.withOpacity(0.65) : Colors.white.withOpacity(0.08),
+                              color: active
+                                  ? Z.green.withOpacity(0.65)
+                                  : Colors.white.withOpacity(0.08),
                               width: active ? 1.5 : 1,
                             ),
                           ),
@@ -88,7 +110,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: active ? Z.green : Colors.white.withOpacity(0.06),
+                                  color: active
+                                      ? Z.green
+                                      : Colors.white.withOpacity(0.06),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 alignment: Alignment.center,
@@ -97,7 +121,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w900,
-                                    color: active ? const Color(0xFF04200F) : Z.muted,
+                                    color: active
+                                        ? const Color(0xFF04200F)
+                                        : Z.muted,
                                   ),
                                 ),
                               ),
@@ -106,16 +132,31 @@ class _LanguageScreenState extends State<LanguageScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(lang.native,
-                                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                                    Text(
+                                      lang.native,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
                                     const SizedBox(height: 2),
-                                    Text(lang.english, style: const TextStyle(color: Z.muted, fontSize: 11.5)),
+                                    Text(
+                                      lang.english,
+                                      style: const TextStyle(
+                                        color: Z.muted,
+                                        fontSize: 11.5,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
                               Icon(
-                                active ? Icons.check_circle_rounded : Icons.circle_outlined,
-                                color: active ? Z.green : Colors.white.withOpacity(0.18),
+                                active
+                                    ? Icons.check_circle_rounded
+                                    : Icons.circle_outlined,
+                                color: active
+                                    ? Z.green
+                                    : Colors.white.withOpacity(0.18),
                                 size: 22,
                               ),
                             ],
@@ -126,11 +167,17 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                ZButton(label: s.continueText, block: true, onPressed: _continue),
+                ZButton(
+                  label: s.continueText,
+                  block: true,
+                  onPressed: _continue,
+                ),
                 const SizedBox(height: 10),
                 const Center(
-                  child: Text('You can change this later in Settings',
-                      style: TextStyle(color: Z.muted, fontSize: 11)),
+                  child: Text(
+                    'You can change this later in Settings',
+                    style: TextStyle(color: Z.muted, fontSize: 11),
+                  ),
                 ),
               ],
             ),
@@ -143,10 +190,10 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
 extension on L {
   String get _pickLanguage => switch (code) {
-        'hi' => 'अपनी पसंदीदा भाषा चुनें',
-        'mr' => 'तुमची आवडती भाषा निवडा',
-        'kn' => 'ನಿಮ್ಮ ಇಷ್ಟದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
-        'te' => 'మీకు నచ్చిన భాషను ఎంచుకోండి',
-        _ => 'Select your preferred language',
-      };
+    'hi' => 'अपनी पसंदीदा भाषा चुनें',
+    'mr' => 'तुमची आवडती भाषा निवडा',
+    'kn' => 'ನಿಮ್ಮ ಇಷ್ಟದ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    'te' => 'మీకు నచ్చిన భాషను ఎంచుకోండి',
+    _ => 'Select your preferred language',
+  };
 }
