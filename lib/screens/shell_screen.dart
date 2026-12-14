@@ -142,56 +142,53 @@ class _BottomBar extends StatelessWidget {
           ],
         ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (var i = 0; i < items.length; i++)
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onTap(i),
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: index == i ? 12 : 9,
-                        vertical: 9,
-                      ),
-                      decoration: BoxDecoration(
-                        color: index == i ? Z.cyan : Colors.transparent,
-                        borderRadius: BorderRadius.circular(11),
-                        boxShadow: index == i
-                            ? [
-                                BoxShadow(
-                                  color: Z.cyan.withOpacity(0.30),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ]
-                            : null,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            items[i].$1,
-                            size: 19,
-                            color: index == i ? Z.ink : Z.muted,
-                          ),
-                          if (index == i) ...[
-                            const SizedBox(width: 5),
-                            Text(
-                              items[i].$2,
-                              style: const TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w800,
-                                color: Z.ink,
-                                letterSpacing: -0.1,
-                              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onTap(i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: index == i ? 11 : 9,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: index == i ? Z.cyan : Colors.transparent,
+                    borderRadius: BorderRadius.circular(11),
+                    boxShadow: index == i
+                        ? [
+                            BoxShadow(
+                              color: Z.cyan.withOpacity(0.30),
+                              blurRadius: 18,
+                              offset: const Offset(0, 6),
                             ),
-                          ],
-                        ],
+                          ]
+                        : null,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        items[i].$1,
+                        size: 19,
+                        color: index == i ? Z.ink : Z.muted,
                       ),
-                    ),
+                      if (index == i) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          items[i].$2,
+                          style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            color: Z.ink,
+                            letterSpacing: -0.1,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
