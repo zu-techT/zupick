@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#030806;
@@ -342,6 +342,70 @@
   .d-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;font-weight:800;letter-spacing:.04em;color:#93a08d;text-transform:uppercase;padding:6px 7px;border-radius:12px}
   .d-item.on{color:#0b8f50;background:#e8f4ea}
 
+
+  /* ================= CONCEPT E : ORBIT ================= */
+  .screen.e{background:#060708;}
+  .screen.e::before{content:"";position:absolute;inset:0;z-index:0;opacity:.55;
+    background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(90% 70% at 50% 22%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(90% 70% at 50% 22%, #000 0%, transparent 78%);
+  }
+  .app.e{padding:64px 20px 104px;min-height:806px;z-index:1}
+  .e .status{color:#f4f6fb}
+  .e-top{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .e-brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:.01em;font-family:"Space Grotesk",sans-serif}
+  .e-mark{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#262a38,#101219);border:1px solid rgba(255,255,255,.14);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;color:#eef1f8;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .e-mark i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#67e8f9;margin-left:1px;margin-top:-8px;box-shadow:0 0 8px #67e8f9}
+  .e-ava{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#dfe4ef;background:#14161e;border:1px solid rgba(255,255,255,.14)}
+  .orbit-wrap{position:relative;height:318px;margin-top:16px;display:grid;place-items:center}
+  .orbit-glow{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(103,232,249,.11),rgba(167,139,250,.08) 45%,transparent 68%);filter:blur(4px)}
+  .orbit{position:relative;width:270px;height:270px}
+  .orbit-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+  .orbit-ring.r2{inset:25px;border-color:rgba(255,255,255,.05);border-style:dashed}
+  .orbit-arc{position:absolute;inset:-1px;border-radius:50%;
+    background:conic-gradient(from 180deg,transparent 0deg,rgba(103,232,249,.0) 40deg,rgba(103,232,249,.9) 90deg,rgba(167,139,250,.9) 140deg,transparent 190deg,transparent 360deg);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));
+    animation:spin 9s linear infinite;
+  }
+  .orbit-arc.b{inset:25px;animation-duration:14s;animation-direction:reverse;
+    background:conic-gradient(from 20deg,transparent 0deg,rgba(167,139,250,.0) 120deg,rgba(167,139,250,.7) 170deg,transparent 220deg);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .orbit-core{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .orbit-num{font-family:"Space Grotesk",sans-serif;font-size:51px;line-height:.9;letter-spacing:-.05em;font-weight:600;color:#f7f9fd;display:flex;align-items:flex-start;justify-content:center;gap:2px}
+  .orbit-num small{font-size:20px;margin-top:6px;color:#8f97ab;font-weight:500}
+  .orbit-cap{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.24em;color:#7f889d;margin-top:9px;text-transform:uppercase}
+  .orbit-sub{font-size:10px;color:#9aa3b7;margin-top:4px}
+  .node{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#0d0f13;background:#14161e;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px -10px #000, inset 0 1px 0 rgba(255,255,255,.16)}
+  .node.n1{top:-1px;left:50%;transform:translateX(-50%)}
+  .node.n2{bottom:33px;right:6px}
+  .node.n3{bottom:33px;left:6px}
+  .node.on{box-shadow:0 0 0 3px rgba(6,7,8,1),0 0 0 4.5px rgba(103,232,249,.55), 0 0 30px rgba(103,232,249,.22)}
+  .node .badge{position:absolute;bottom:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#67e8f9;border:2.5px solid #060708}
+  .e-toggle{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:99px;background:#0f1117;border:1px solid rgba(255,255,255,.11);box-shadow:0 16px 30px -16px #000, inset 0 1px 0 rgba(255,255,255,.07)}
+  .e-sw{width:34px;height:19px;border-radius:99px;background:linear-gradient(135deg,#67e8f9,#818cf8);position:relative}
+  .e-sw::after{content:"";position:absolute;top:2.5px;right:2.5px;width:14px;height:14px;border-radius:50%;background:#0b0d12}
+  .e-toggle b{font-size:9px;letter-spacing:.16em;color:#cfd6e4;font-weight:700;font-family:"JetBrains Mono",monospace}
+  .e-meta{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:9.5px;color:#8790a4}
+  .e-meta i{width:4px;height:4px;border-radius:50%;background:#67e8f9;box-shadow:0 0 8px #67e8f9}
+  .e-rules{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .e-rule{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:10px 12px}
+  .e-rule span{display:block;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.18em;color:#788197;text-transform:uppercase}
+  .e-rule b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;letter-spacing:-.02em;margin-top:4px;color:#eef1f8;font-weight:600}
+  .e-rule b em{font-style:normal;font-size:10px;color:#8790a4;margin-left:2px;font-weight:500}
+  .e-rule.full{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .e-rule.full b{margin-top:0}
+  .e-minisw{width:30px;height:17px;border-radius:99px;background:rgba(103,232,249,.18);border:1px solid rgba(103,232,249,.4);position:relative;flex:none}
+  .e-minisw::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#67e8f9}
+  .e-bar{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid rgba(255,255,255,.075);font-size:9.5px;color:#7f889d}
+  .e-bar b{color:#cfd6e4;font-weight:600}
+  .e-bar .fare{font-family:"Space Grotesk",sans-serif;font-size:13px;color:#f4f6fb}
+  .e-nav{position:absolute;left:50%;transform:translateX(-50%);bottom:15px;width:calc(100% - 32px);height:58px;border-radius:18px;display:flex;align-items:center;justify-content:space-around;background:rgba(12,14,19,.9);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 40px -20px #000, inset 0 1px 0 rgba(255,255,255,.06);z-index:12}
+  .e-item{display:flex;align-items:center;justify-content:center;gap:6px;color:#737d92;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:12px;font-family:"Space Grotesk",sans-serif}
+  .e-item.on{color:#0b0d12;background:#67e8f9;box-shadow:0 0 22px rgba(103,232,249,.35)}
+
   @media (max-width:920px){
     .concepts{grid-template-columns:1fr;gap:60px}
     .page{padding:30px 16px 60px}
@@ -365,13 +429,13 @@
 
   <header class="page-head">
     <div class="brand"><span class="brand-mark">z</span> zupick</div>
-    <span class="page-tag">UI directions · 4 options</span>
+    <span class="page-tag">UI directions · 5 options</span>
   </header>
 
   <section class="intro">
-    <div class="kicker"><i></i> Home screen · four directions</div>
-    <h1>Chaar directions. <span>Ek chunein.</span></h1>
-    <p>Same features, same flows — sirf visual language alag. Chaaron mockups live HTML/CSS hain (images nahi), taaki aap exactly feel dekh sakein. Jo pasand aaye — ya do ka mix — batayein, main poore app ko usi direction me redesign karunga.</p>
+    <div class="kicker"><i></i> Home screen · five directions</div>
+    <h1>Paanch directions. <span>Ek chunein.</span></h1>
+    <p>Same features, same flows — sirf visual language alag. Paanchon mockups live HTML/CSS hain (images nahi), taaki aap exactly feel dekh sakein. Jo pasand aaye — ya do ka mix — batayein, main poore app ko usi direction me redesign karunga.</p>
   </section>
 
   <div class="concepts">
@@ -817,13 +881,103 @@
       </div>
     </section>
 
+
+    <!-- ============ CONCEPT E ============ -->
+    <section class="concept" style="grid-column:1/-1;max-width:520px;margin:0 auto">
+      <div class="concept-head" style="max-width:404px">
+        <div>
+          <div class="concept-num">05</div>
+          <h2>Orbit <span style="font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.06em">· advance</span></h2>
+          <p>Ek living dashboard: center me aaj ki kamai, uske chaaro taraf platforms as orbiting nodes. Glass, dotted grid, mono labels — modern aur thoda futuristic.</p>
+        </div>
+        <span class="concept-chip" style="color:#67e8f9;border-color:rgba(103,232,249,.35)">Unique</span>
+      </div>
+
+      <div class="phone" style="box-shadow:0 60px 110px -40px #000, 0 0 0 1px rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.06), 0 0 100px -40px rgba(103,232,249,.3)">
+        <span class="btn-side vol"></span><span class="btn-side vol2"></span><span class="btn-side"></span>
+        <div class="screen e">
+          <div class="island"></div>
+          <div class="status">
+            <span>9:41</span>
+            <span class="right">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#f4f6fb"/><rect x="4.3" y="5" width="3" height="6" rx="1" fill="#f4f6fb"/><rect x="8.6" y="2.6" width="3" height="8.4" rx="1" fill="#f4f6fb"/><rect x="12.9" y="0" width="3" height="11" rx="1" fill="#f4f6fb"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#f4f6fb" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.6a9.4 9.4 0 0 1 13 0M3.4 6.2a6 6 0 0 1 8.2 0M6 8.7a2.4 2.4 0 0 1 3 0"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x=".5" y=".5" width="18" height="10" rx="3" stroke="#f4f6fb" opacity=".55"/><rect x="2" y="2" width="13.5" height="7" rx="1.6" fill="#f4f6fb"/><path d="M20 3.6v3.8c1.2-.3 1.6-1 1.6-1.9s-.4-1.6-1.6-1.9Z" fill="#f4f6fb" opacity=".65"/></svg>
+            </span>
+          </div>
+
+          <div class="app e">
+            <div class="e-top">
+              <div class="e-brand"><span class="e-mark">z<i></i></span> zupick</div>
+              <span class="e-ava">VK</span>
+            </div>
+
+            <div class="orbit-wrap">
+              <div class="orbit-glow"></div>
+              <div class="orbit">
+                <span class="orbit-ring"></span>
+                <span class="orbit-ring r2"></span>
+                <span class="orbit-arc"></span>
+                <span class="orbit-arc b"></span>
+                <span class="node n1 on" style="background:#ffcc00">R<span class="badge"></span></span>
+                <span class="node n2" style="background:#e8f1ff">U</span>
+                <span class="node n3" style="background:#ff7a45">P</span>
+                <div class="orbit-core">
+                  <div>
+                    <div class="orbit-num"><small>₹</small><span class="tnum">1,240</span></div>
+                    <div class="orbit-cap">Today · 18 rides</div>
+                    <div class="orbit-sub">92% match · avg ₹69</div>
+                  </div>
+                </div>
+              </div>
+              <div class="e-toggle"><span class="e-sw"></span><b>AUTO · ON</b></div>
+            </div>
+
+            <div class="e-meta"><i></i> Rapido accepted 2 min ago · Andheri East</div>
+
+            <div class="e-rules">
+              <div class="e-rule"><span>Min fare</span><b class="tnum">₹40<em>+</em></b></div>
+              <div class="e-rule"><span>Pickup</span><b class="tnum">4<em>km</em></b></div>
+              <div class="e-rule"><span>Drop</span><b class="tnum">25<em>km</em></b></div>
+              <div class="e-rule"><span>Auto reject</span><b style="font-size:11px;letter-spacing:.04em;color:#67e8f9">LOW FARE</b></div>
+              <div class="e-rule full"><span>Mega pass · Rapido</span><b style="font-size:11px;color:#c3cbd9">29d 14h left</b><span class="e-minisw"></span></div>
+            </div>
+
+            <div class="e-bar">
+              <span>Last ride · <b>Powai</b></span>
+              <span class="fare tnum">₹148</span>
+            </div>
+
+            <nav class="e-nav">
+              <span class="e-item on">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+                Home
+              </span>
+              <span class="e-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12.5 12 17l9-4.5"/></svg>
+              </span>
+              <span class="e-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              </span>
+              <span class="e-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>
+              </span>
+              <span class="e-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+              </span>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <footer class="foot-note">
     <span class="n">i</span>
     <p>
       <b>Ye sirf preview hai</b> — real app screens abhi current UI par hain, is page ne kuch change nahi kiya.
-      Aap bas batayein: <b>A (Aurora Emerald)</b>, <b>B (Midnight Gold)</b>, <b>C (Signal Yellow)</b>, <b>D (Daylight)</b> — ya do ka mix.
+      Aap bas batayein: <b>A (Aurora Emerald)</b>, <b>B (Midnight Gold)</b>, <b>C (Signal Yellow)</b>, <b>D (Daylight)</b>, <b>E (Orbit)</b> — ya do ka mix.
       Uske baad main home, passes, history, earnings, settings — sab screens is direction me redesign karke APK update kar dunga.
       Chahein to colors, font ya ring ka style bhi bata dein, main pehle yahin tweak karke dikha dunga.
     </p>
